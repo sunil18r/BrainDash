@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1d8ce0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="BrainDash" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>BrainDash</title>
+  <style>
+    :root {
+      --blue-1: #0ea5e9;
+      --blue-2: #2563eb;
+      --blue-dark: #1d4ed8;
+      --purple-1: #8b5cf6;
+      --purple-2: #6d28d9;
+      --purple-dark: #5b21b6;
+      --gold: #f59e0b;
+      --green: #16a34a;
+      --red: #dc2626;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(250, 204, 21, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(167, 139, 250, 0.28), transparent 40%),
+        linear-gradient(160deg, #0ea5e9 0%, #2563eb 48%, #4338ca 100%);
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 26px;
+      box-shadow:
+        0 24px 60px rgba(15, 23, 42, 0.28),
+        0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      padding: 24px 20px 26px;
+      position: relative;
+      overflow: hidden;
+      animation: cardPop 0.28s ease-out;
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Hero banners */
+    .hub-hero {
+      background: linear-gradient(135deg, #1d8ce0 0%, #2563eb 60%, #4f46e5 100%);
+      margin: -24px -20px 20px;
+      padding: 26px 20px 22px;
+      color: #ffffff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hub-hero::before {
+      content: "✨";
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      font-size: 20px;
+      opacity: 0.85;
+    }
+    .hub-hero::after {
+      content: "⭐";
+      position: absolute;
+      bottom: 18px;
+      right: 20px;
+      font-size: 18px;
+      opacity: 0.85;
+    }
+    .hub-logo-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      margin: 0 auto 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      background: #1d8ce0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+    .hub-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hub-hero h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.2);
+    }
+    .hub-hero p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+        .nudge-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fcd34d;
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #92400e;
+      line-height: 1.35;
+    }
+    .nudge-banner.done {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+    .nudge-icon { font-size: 20px; flex-shrink: 0; }
+
+    
+    /* Coins & Arcade */
+    .coin-pill {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1.5px solid rgba(253, 224, 71, 0.75);
+      color: #fef08a;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      backdrop-filter: blur(4px);
+      z-index: 2;
+    }
+    .hub-card.arcade:hover {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+      box-shadow: 0 10px 22px rgba(245, 158, 11, 0.18);
+    }
+    .hub-card.arcade .hub-icon-badge {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2);
+    }
+    .arcade-coin-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1.5px solid #fcd34d;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-weight: 800;
+      color: #92400e;
+      font-size: 14px;
+    }
+    .chest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .chest-btn {
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      border: 2.5px solid #fcd34d;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      font-size: 40px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 0 #d97706;
+      transition: transform 0.12s ease;
+    }
+    .chest-btn:active { transform: translateY(3px); }
+    .chest-btn:disabled { opacity: 0.7; cursor: default; transform: none; box-shadow: none; }
+    .star-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .star-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      font-size: 38px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease, background 0.1s ease;
+    }
+    .star-cell.active-star {
+      background: linear-gradient(135deg, #fef9c3, #fde047);
+      border-color: #eab308;
+      transform: scale(1.04);
+    }
+    
+    .dino-stage {
+      position: relative;
+      width: 100%;
+      height: 150px;
+      border-radius: 18px;
+      border: 2px solid #cbd5e1;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 68%, #dcfce7 68%, #bbf7d0 100%);
+      overflow: hidden;
+      margin: 12px 0 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .dino-ground {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 28px;
+      height: 3px;
+      background: #16a34a;
+    }
+    .dino-player {
+      position: absolute;
+      left: 26px;
+      bottom: 31px;
+      font-size: 38px;
+      line-height: 1;
+      transition: transform 0.08s ease;
+    }
+    .dino-obstacle {
+      position: absolute;
+      bottom: 31px;
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .star-cell.active-cloud {
+      background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+      border-color: #64748b;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .badge-spell {
+      color: #6d28d9;
+      background: #ede9fe;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 26px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+    .subtitle { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+    /* Hub cards */
+    .hub-grid { display: grid; gap: 14px; }
+    .hub-card {
+      border: 2px solid #e2e8f0;
+      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .hub-card:hover {
+      border-color: #3b82f6;
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.14);
+    }
+    .hub-card.spell:hover {
+      border-color: #8b5cf6;
+      background: linear-gradient(135deg, #f5f3ff 0%, #ffffff 100%);
+      box-shadow: 0 10px 22px rgba(124, 58, 237, 0.16);
+    }
+    .hub-card:active { transform: translateY(0) scale(0.99); }
+    .hub-icon-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
+    }
+    .hub-card.spell .hub-icon-badge {
+      background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.18);
+    }
+    .hub-title { font-size: 18px; font-weight: 800; color: var(--ink); }
+    .hub-desc { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .hub-arrow {
+      margin-left: auto;
+      font-size: 20px;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+
+    /* Controls */
+    .setup-group { margin-bottom: 18px; }
+    .setup-label { display: block; font-size: 13px; font-weight: 800; color: #334155; margin-bottom: 8px; }
+    .pill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .pill-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .pill-btn {
+      min-height: 46px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .pill-btn.active {
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+      box-shadow: 0 3px 0 rgba(37, 99, 235, 0.18);
+    }
+    .pill-btn.spell.active {
+      background: #f5f3ff;
+      border-color: #7c3aed;
+      color: #6d28d9;
+      box-shadow: 0 3px 0 rgba(124, 58, 237, 0.18);
+    }
+
+    .face-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .face-btn {
+      min-height: 66px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      transition: all 0.12s ease;
+    }
+    .face-btn .face-emoji { font-size: 25px; line-height: 1.1; }
+    .face-btn .face-name { font-size: 11px; font-weight: 700; color: #475569; }
+    .face-btn.active {
+      background: #eff6ff;
+      border-color: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.14);
+    }
+    .face-btn.active .face-name { color: #1d4ed8; }
+
+    /* Tactile buttons */
+    .btn {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      transition: transform 0.1s ease, filter 0.12s ease;
+    }
+    .btn:active { transform: translateY(2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #1d4ed8;
+    }
+    .btn-purple {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #5b21b6;
+    }
+    .btn-share {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #15803d;
+    }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+    }
+    .btn-danger {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1.5px solid #fecaca;
+    }
+
+    .start-actions, .result-actions { display: grid; gap: 11px; }
+    .top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+      background: none;
+      border: none;
+      padding: 0 0 12px;
+      cursor: pointer;
+    }
+
+    /* Math quiz UI */
+    .quiz-meta { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; color: #475569; margin-bottom: 10px; }
+    .timer-pill { color: #1d4ed8; background: #dbeafe; padding: 5px 12px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+    .timer-pill.warning { color: #b91c1c; background: #fee2e2; }
+    .overall-progress-wrap { margin-bottom: 14px; padding: 12px 14px 10px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; }
+    .overall-progress-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 12px; }
+    .animal-track { position: relative; width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; margin-bottom: 4px; }
+    .animal-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #16a34a); border-radius: 999px; transition: width 0.25s ease; }
+    .animal-runner { position: absolute; top: 50%; left: 0%; transform: translate(-50%, -50%); font-size: 25px; line-height: 1; transition: left 0.25s ease; }
+    .progress-track { width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+    .progress-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #0ea5e9, #2563eb); }
+    .question-box {
+      text-align: center;
+      font-size: 44px;
+      font-weight: 900;
+      padding: 20px 10px;
+      background: #f8fafc;
+      border-radius: 18px;
+      border: 2px solid #e2e8f0;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+    .option-btn {
+      min-height: 62px;
+      font-size: 24px;
+      font-weight: 800;
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #e2e8f0;
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+    .option-btn:active { transform: translateY(2px); }
+    .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; box-shadow: 0 3px 0 #16a34a; }
+    .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; box-shadow: 0 3px 0 #dc2626; }
+    .quiz-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 14px; border-top: 1.5px solid #e2e8f0; }
+
+    /* SpellDash magical UI */
+    .speaker-wrap {
+      text-align: center;
+      padding: 16px 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+      border: 1.5px solid #ddd6fe;
+      margin-bottom: 14px;
+    }
+    .speaker-btn {
+      width: 90px;
+      height: 90px;
+      border-radius: 999px;
+      border: 3px solid #7c3aed;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #ede9fe);
+      font-size: 40px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px auto 10px;
+      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.25);
+      transition: transform 0.15s ease;
+    }
+    .speaker-btn:active { transform: scale(0.92) rotate(-10deg); }
+    .speaker-btn.casting { animation: wandPulse 0.5s ease; }
+    @keyframes wandPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.12) rotate(12deg); box-shadow: 0 0 0 12px rgba(139, 92, 246, 0.2); }
+      100% { transform: scale(1); }
+    }
+    .def-card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .def-pos { font-size: 11px; font-weight: 800; color: #7c3aed; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .spell-input {
+      width: 100%;
+      font-size: 24px;
+      font-weight: 800;
+      text-align: center;
+      padding: 14px;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 14px;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      outline: none;
+      background: #ffffff;
+    }
+    .spell-input:focus { border-color: #7c3aed; box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.14); }
+    .spell-feedback {
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .spell-feedback.ok { background: #dcfce7; color: #166534; border: 1.5px solid #86efac; }
+    .spell-feedback.bad { background: #fee2e2; color: #991b1b; border: 1.5px solid #fca5a5; }
+
+    /* Shared results & history */
+    .score-hero {
+      text-align: center;
+      padding: 18px;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border-radius: 18px;
+      border: 1.5px solid #dbeafe;
+      margin: 14px 0 16px;
+    }
+    .score-hero.spell {
+      background: linear-gradient(135deg, #f8fafc 0%, #f5f3ff 100%);
+      border-color: #ddd6fe;
+    }
+    .score-percent { font-size: 50px; font-weight: 900; color: #2563eb; line-height: 1.05; }
+    .score-percent.spell { color: #7c3aed; }
+    .score-caption { font-size: 13px; font-weight: 600; color: #64748b; margin-top: 6px; }
+    .stats-list { list-style: none; padding: 0; margin: 0 0 16px; }
+    .stats-list li { display: flex; justify-content: space-between; padding: 11px 4px; border-bottom: 1px solid #e2e8f0; font-size: 15px; }
+    .stats-list li:last-child { border-bottom: none; }
+    .missed-box { margin: 0 0 16px; padding: 12px 14px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; font-size: 13px; max-height: 165px; overflow-y: auto; }
+    .missed-title { font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+    .missed-item { padding: 5px 0; color: #dc2626; border-bottom: 1px solid #e2e8f0; }
+    .missed-item:last-child { border-bottom: none; }
+    .history-card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .history-card-title { font-size: 12px; font-weight: 800; color: #334155; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+    .mistake-chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mistake-chip { display: inline-flex; align-items: center; gap: 6px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 6px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .mistake-count { background: #dc2626; color: #ffffff; font-size: 11px; padding: 2px 6px; border-radius: 999px; }
+    .history-list { max-height: 210px; overflow-y: auto; }
+    .history-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+    .history-row:last-child { border-bottom: none; }
+    .status-note { text-align: center; font-size: 12px; font-weight: 600; color: #64748b; margin-top: 8px; min-height: 16px; }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden Netlify Forms -->
+  <form name="timesdash-results" netlify netlify-honeypot="bot-field" hidden>
+    <input type="text" name="timestamp" />
+    <input type="text" name="buddy" />
+    <input type="text" name="timer_seconds" />
+    <input type="text" name="ended_early" />
+    <input type="text" name="overall_percent" />
+    <input type="text" name="accuracy_percent" />
+    <input type="text" name="attempted" />
+    <input type="text" name="correct" />
+    <input type="text" name="wrong" />
+    <input type="text" name="timed_out" />
+    <input type="text" name="missed_facts" />
+  </form>
+  <form name="braindash-spelling" netlify netlify-honeypot="bot-field" hidden>
+    <input type="text" name="timestamp" />
+    <input type="text" name="difficulty" />
+    <input type="text" name="length_filter" />
+    <input type="text" name="accuracy_percent" />
+    <input type="text" name="attempted" />
+    <input type="text" name="correct" />
+    <input type="text" name="wrong" />
+    <input type="text" name="missed_words" />
+  </form>
+
+  <main class="container">
+    <!-- HUB SCREEN -->
+    <section id="hub-screen">
+      <div class="hub-hero">
+        <div id="hub-coin-pill" class="coin-pill">🪙 <span id="hub-coin-val">0</span></div>
+        <div class="hub-logo-wrap">
+          <img src="fox-hero.png" alt="BrainDash Fox" onerror="this.onerror=null; this.src='icon-192.png';" />
+        </div>
+        <h1>BrainDash</h1>
+        <p>Pick a mode and start your streak!</p>
+      </div>
+      <div id="hub-nudge" class="nudge-banner hidden"><span id="hub-nudge-icon" class="nudge-icon">🦊</span><span id="hub-nudge-text"></span></div>
+      <div class="hub-grid">
+        <button type="button" id="go-math-btn" class="hub-card">
+          <span class="hub-icon-badge">🦊</span>
+          <div>
+            <div class="hub-title">TimesDash</div>
+            <div class="hub-desc">Tables 2–12 (×2 to ×12) · Timed challenge</div>
+          </div>
+          <span class="hub-arrow">›</span>
+        </button>
+        <button type="button" id="go-spell-btn" class="hub-card spell">
+          <span class="hub-icon-badge">🪄</span>
+          <div>
+            <div class="hub-title">SpellDash</div>
+            <div class="hub-desc">4–6 letters · Beginner / Medium / Expert · No timer</div>
+          </div>
+          <span class="hub-arrow">›</span>
+        </button>
+        <button type="button" id="go-arcade-btn" class="hub-card arcade">
+          <span class="hub-icon-badge">🎮</span>
+          <div>
+            <div class="hub-title">Fox Arcade</div>
+            <div class="hub-desc">Spend your gold coins on mini-games!</div>
+          </div>
+          <span class="hub-arrow">›</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- MATH START SCREEN -->
+    <section id="math-start-screen" class="hidden">
+      <button type="button" class="top-link" id="math-to-hub">← Back to BrainDash</button>
+      <span class="badge">Math Practice</span>
+      <h1>TimesDash</h1>
+      <p id="math-setup-summary" class="subtitle">Tables 2 through 12 (×2 to ×12) · 121 questions · 5s per question</p>
+      <div class="setup-group">
+        <span class="setup-label">Seconds per question</span>
+        <div class="pill-grid" id="timer-options">
+          <button type="button" class="pill-btn" data-sec="3">3s</button>
+          <button type="button" class="pill-btn active" data-sec="5">5s</button>
+          <button type="button" class="pill-btn" data-sec="8">8s</button>
+          <button type="button" class="pill-btn" data-sec="10">10s</button>
+        </div>
+      </div>
+      <div class="setup-group">
+        <span class="setup-label">Choose your progress buddy</span>
+        <div class="face-grid" id="face-options">
+          <button type="button" class="face-btn active" data-emoji="🐱" data-name="Cat"><span class="face-emoji">🐱</span><span class="face-name">Cat</span></button>
+          <button type="button" class="face-btn" data-emoji="🐯" data-name="Tiger"><span class="face-emoji">🐯</span><span class="face-name">Tiger</span></button>
+          <button type="button" class="face-btn" data-emoji="🦅" data-name="Eagle"><span class="face-emoji">🦅</span><span class="face-name">Eagle</span></button>
+          <button type="button" class="face-btn" data-emoji="🦊" data-name="Fox"><span class="face-emoji">🦊</span><span class="face-name">Fox</span></button>
+          <button type="button" class="face-btn" data-emoji="🐶" data-name="Dog"><span class="face-emoji">🐶</span><span class="face-name">Dog</span></button>
+        </div>
+      </div>
+      <div class="start-actions">
+        <button type="button" id="math-start-btn" class="btn btn-primary">Start Math Quiz</button>
+        <button type="button" id="math-history-btn" class="btn btn-secondary">📊 Math History &amp; Top Mistakes</button>
+      </div>
+    </section>
+
+    <!-- MATH QUIZ SCREEN -->
+    <section id="math-quiz-screen" class="hidden">
+      <div class="quiz-meta">
+        <span id="math-counter">Question 1 of 121</span>
+        <span id="math-timer-text" class="timer-pill">5.0s</span>
+      </div>
+      <div class="overall-progress-wrap">
+        <div class="overall-progress-label"><span>Quiz Progress</span><span id="math-pct">0%</span></div>
+        <div class="animal-track"><div id="math-animal-fill" class="animal-fill"></div><span id="math-animal-runner" class="animal-runner">🐱</span></div>
+      </div>
+      <div class="progress-track"><div id="math-timer-fill" class="progress-fill"></div></div>
+      <div id="math-question" class="question-box">2 × 2 = ?</div>
+      <div id="math-options" class="options-grid"></div>
+      <div class="quiz-controls">
+        <button type="button" id="math-restart-btn" class="btn btn-secondary">Restart</button>
+        <button type="button" id="math-end-btn" class="btn btn-danger">End now</button>
+      </div>
+    </section>
+
+    <!-- MATH RESULTS SCREEN -->
+    <section id="math-results-screen" class="hidden">
+      <span id="math-res-badge" class="badge">Quiz Complete</span>
+      <h1 id="math-res-title">Your results</h1>
+      <div class="score-hero">
+        <div id="math-res-pct" class="score-percent">0%</div>
+        <div id="math-res-cap" class="score-caption">Overall score out of 121 total questions</div>
+      </div>
+      <ul class="stats-list">
+        <li><span>Questions attempted</span><strong id="m-attempted">0</strong></li>
+        <li><span>Correct</span><strong id="m-correct" style="color:#16a34a;">0</strong></li>
+        <li><span>Wrong (answered)</span><strong id="m-wrong" style="color:#dc2626;">0</strong></li>
+        <li><span>Unanswered (time ran out)</span><strong id="m-timeout">0</strong></li>
+        <li><span>Accuracy (of attempted)</span><strong id="m-accuracy">0%</strong></li>
+      </ul>
+      <div id="math-missed-box" class="missed-box hidden">
+        <div class="missed-title">Questions to practice:</div>
+        <div id="math-missed-list"></div>
+      </div>
+      <div class="result-actions">
+        <button type="button" id="math-share-btn" class="btn btn-share">Share snapshot image</button>
+        <button type="button" id="math-res-history-btn" class="btn btn-secondary">📊 Math History &amp; Top Mistakes</button>
+        <button type="button" id="math-again-btn" class="btn btn-primary">Try again</button>
+        <button type="button" id="math-res-hub-btn" class="btn btn-secondary">Back to BrainDash</button>
+      </div>
+      <div id="math-status" class="status-note"></div>
+    </section>
+
+    <!-- MATH HISTORY SCREEN -->
+    <section id="math-history-screen" class="hidden">
+      <span class="badge">Math Tracker</span>
+      <h1>Math History</h1>
+      <div class="history-card">
+        <div class="history-card-title">Most Missed Facts</div>
+        <div id="math-top-mistakes" class="mistake-chip-list"></div>
+      </div>
+      <div class="history-card">
+        <div class="history-card-title">Recent Quizzes</div>
+        <div id="math-recent-list" class="history-list"></div>
+      </div>
+      <div class="result-actions">
+        <button type="button" id="math-hist-back-btn" class="btn btn-primary">Back</button>
+        <button type="button" id="math-hist-clear-btn" class="btn btn-danger">Clear Math history</button>
+      </div>
+    </section>
+
+    <!-- SPELLING START SCREEN -->
+    <section id="spell-start-screen" class="hidden">
+      <button type="button" class="top-link" id="spell-to-hub">← Back to BrainDash</button>
+      <span class="badge badge-spell">Magic Spelling · No Timer</span>
+      <h1>SpellDash</h1>
+      <p class="subtitle">Grades 5–8 words. Tap the wand as many times as you like, read the definition, and cast the spelling.</p>
+      <div class="setup-group">
+        <span class="setup-label">Word length</span>
+        <div class="pill-grid" id="spell-len-options">
+          <button type="button" class="pill-btn spell" data-len="4">4 letters</button>
+          <button type="button" class="pill-btn spell" data-len="5">5 letters</button>
+          <button type="button" class="pill-btn spell" data-len="6">6 letters</button>
+          <button type="button" class="pill-btn spell active" data-len="all">Any</button>
+        </div>
+      </div>
+      <div class="setup-group">
+        <span class="setup-label">Difficulty</span>
+        <div class="pill-grid-3" id="spell-diff-options">
+          <button type="button" class="pill-btn spell active" data-diff="Beginner">Beginner</button>
+          <button type="button" class="pill-btn spell" data-diff="Medium">Medium</button>
+          <button type="button" class="pill-btn spell" data-diff="Expert">Expert</button>
+        </div>
+      </div>
+      <div class="start-actions">
+        <button type="button" id="spell-start-btn" class="btn btn-purple">🪄 Start Hexing</button>
+        <button type="button" id="spell-history-btn" class="btn btn-secondary">📊 Spelling History &amp; Top Mistakes</button>
+      </div>
+    </section>
+
+    <!-- SPELLING QUIZ SCREEN -->
+    <section id="spell-quiz-screen" class="hidden">
+      <div class="quiz-meta">
+        <span id="spell-counter">Attempted: 0</span>
+        <span id="spell-tag" class="badge badge-spell" style="margin:0;">Beginner · 4 letters</span>
+      </div>
+      <div class="speaker-wrap">
+        <button type="button" id="spell-speak-btn" class="speaker-btn" aria-label="Cast word spell">🪄</button>
+        <div style="font-size:12px; font-weight:700; color:#6d28d9;">Tap the wand to cast the word (no timer)</div>
+      </div>
+      <div class="def-card">
+        <div id="spell-pos" class="def-pos">noun</div>
+        <div id="spell-def">Definition goes here.</div>
+      </div>
+      <input type="text" id="spell-input" class="spell-input" placeholder="Cast your spelling here" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+      <div id="spell-feedback" class="spell-feedback hidden"></div>
+      <div class="start-actions" style="margin-bottom:14px;">
+        <button type="button" id="spell-check-btn" class="btn btn-purple">✨ Cast Check</button>
+        <button type="button" id="spell-next-btn" class="btn btn-primary hidden">Next spell →</button>
+      </div>
+      <div class="quiz-controls">
+        <button type="button" id="spell-skip-btn" class="btn btn-secondary">Skip</button>
+        <button type="button" id="spell-end-btn" class="btn btn-danger">End &amp; Report</button>
+      </div>
+    </section>
+
+    <!-- SPELLING RESULTS SCREEN -->
+    <section id="spell-results-screen" class="hidden">
+      <span class="badge badge-spell">Mischief Managed</span>
+      <h1>Your SpellDash Results</h1>
+      <div class="score-hero spell">
+        <div id="spell-res-pct" class="score-percent spell">0%</div>
+        <div id="spell-res-cap" class="score-caption">0 correct out of 0 attempted</div>
+      </div>
+      <ul class="stats-list">
+        <li><span>Words attempted</span><strong id="s-attempted">0</strong></li>
+        <li><span>Correct</span><strong id="s-correct" style="color:#16a34a;">0</strong></li>
+        <li><span>Wrong</span><strong id="s-wrong" style="color:#dc2626;">0</strong></li>
+        <li><span>Difficulty / Length</span><strong id="s-meta">Beginner · Any</strong></li>
+      </ul>
+      <div id="spell-missed-box" class="missed-box hidden">
+        <div class="missed-title">Words to practice:</div>
+        <div id="spell-missed-list"></div>
+      </div>
+      <div class="result-actions">
+        <button type="button" id="spell-share-btn" class="btn btn-share">Share snapshot image</button>
+        <button type="button" id="spell-res-history-btn" class="btn btn-secondary">📊 Spelling History &amp; Top Mistakes</button>
+        <button type="button" id="spell-again-btn" class="btn btn-purple">🪄 Hex again</button>
+        <button type="button" id="spell-res-hub-btn" class="btn btn-secondary">Back to BrainDash</button>
+      </div>
+      <div id="spell-status" class="status-note"></div>
+    </section>
+
+    <!-- SPELLING HISTORY SCREEN -->
+    <section id="spell-history-screen" class="hidden">
+      <span class="badge badge-spell">Spelling Tracker</span>
+      <h1>Spelling History</h1>
+      <div class="history-card">
+        <div class="history-card-title">Most Misspelled Words</div>
+        <div id="spell-top-mistakes" class="mistake-chip-list"></div>
+      </div>
+      <div class="history-card">
+        <div class="history-card-title">Recent Sessions</div>
+        <div id="spell-recent-list" class="history-list"></div>
+      </div>
+      <div class="result-actions">
+        <button type="button" id="spell-hist-back-btn" class="btn btn-purple">Back</button>
+        <button type="button" id="spell-hist-clear-btn" class="btn btn-danger">Clear Spelling history</button>
+      </div>
+    </section>
+
+    <!-- FOX ARCADE HUB -->
+    <section id="arcade-screen" class="hidden">
+      <button type="button" class="top-link" id="arcade-to-hub">← Back to BrainDash</button>
+      <span class="badge" style="color:#b45309; background:#fef3c7;">Fox Arcade</span>
+      <h1>Spend Your Coins</h1>
+      <div class="arcade-coin-bar">
+        <span>Your Gold Coins</span>
+        <span id="arcade-coin-val">🪙 0</span>
+      </div>
+      <div class="hub-grid">
+        <button type="button" id="play-chest-btn" class="hub-card arcade">
+          <span class="hub-icon-badge">🎁</span>
+          <div>
+            <div class="hub-title">Mystery Chest</div>
+            <div class="hub-desc">15 coins · Pick a chest for a surprise reward!</div>
+          </div>
+          <span class="hub-arrow">›</span>
+        </button>
+        <button type="button" id="play-stars-btn" class="hub-card arcade">
+          <span class="hub-icon-badge">🦊</span>
+          <div>
+            <div class="hub-title">Catch the Fox</div>
+            <div class="hub-desc">20 coins · 20s reflex game · Best: <span id="arcade-star-best">0</span></div>
+          </div>
+          <span class="hub-arrow">›</span>
+        </button>
+        <button type="button" id="play-dino-btn" class="hub-card arcade">
+          <span class="hub-icon-badge">🦖</span>
+          <div>
+            <div class="hub-title">Dino Dash</div>
+            <div class="hub-desc">25 coins · Jump cacti &amp; rocks · Best: <span id="arcade-dino-best">0</span></div>
+          </div>
+          <span class="hub-arrow">›</span>
+        </button>
+      </div>
+      <div id="arcade-status" class="status-note"></div>
+    </section>
+
+    <!-- MYSTERY CHEST SCREEN -->
+    <section id="chest-screen" class="hidden">
+      <button type="button" class="top-link" id="chest-to-arcade">← Back to Fox Arcade</button>
+      <span class="badge" style="color:#b45309; background:#fef3c7;">Mystery Chest · 15 Coins</span>
+      <h1>Pick a Chest!</h1>
+      <div class="arcade-coin-bar">
+        <span>Balance</span>
+        <span id="chest-coin-val">🪙 0</span>
+      </div>
+      <div class="chest-grid" id="chest-grid">
+        <button type="button" class="chest-btn" data-idx="0">🎁</button>
+        <button type="button" class="chest-btn" data-idx="1">🎁</button>
+        <button type="button" class="chest-btn" data-idx="2">🎁</button>
+      </div>
+      <div id="chest-result" class="spell-feedback hidden"></div>
+      <div class="result-actions">
+        <button type="button" id="chest-again-btn" class="btn btn-primary hidden" style="background:linear-gradient(135deg,#f59e0b,#d97706); box-shadow:0 4px 0 #b45309;">Play Again (15 coins)</button>
+      </div>
+    </section>
+
+    <!-- CATCH THE STARS SCREEN -->
+    <section id="stars-screen" class="hidden">
+      <button type="button" class="top-link" id="stars-to-arcade">← Back to Fox Arcade</button>
+      <div class="quiz-meta">
+        <span id="stars-score-text">Score: 0</span>
+        <span id="stars-timer-text" class="timer-pill">20s</span>
+      </div>
+      <p class="subtitle" style="margin-bottom:8px;">Tap 🦊 for +1 point. Dodge ☁️!</p>
+      <div class="star-grid" id="star-grid">
+        <button type="button" class="star-cell" data-cell="0"></button>
+        <button type="button" class="star-cell" data-cell="1"></button>
+        <button type="button" class="star-cell" data-cell="2"></button>
+        <button type="button" class="star-cell" data-cell="3"></button>
+        <button type="button" class="star-cell" data-cell="4"></button>
+        <button type="button" class="star-cell" data-cell="5"></button>
+        <button type="button" class="star-cell" data-cell="6"></button>
+        <button type="button" class="star-cell" data-cell="7"></button>
+        <button type="button" class="star-cell" data-cell="8"></button>
+      </div>
+      <div id="stars-result" class="spell-feedback hidden"></div>
+      <div class="result-actions">
+        <button type="button" id="stars-again-btn" class="btn btn-primary hidden" style="background:linear-gradient(135deg,#f59e0b,#d97706); box-shadow:0 4px 0 #b45309;">Play Again (20 coins)</button>
+      </div>
+    </section>
+
+
+    <!-- DINO DASH SCREEN -->
+    <section id="dino-screen" class="hidden">
+      <button type="button" class="top-link" id="dino-to-arcade">← Back to Fox Arcade</button>
+      <div class="quiz-meta">
+        <span id="dino-score-text">Score: 0</span>
+        <span id="dino-best-pill" class="timer-pill">Best: 0</span>
+      </div>
+      <p class="subtitle" style="margin-bottom:6px;">Tap the sky (or press Space) to jump over 🌵 &amp; 🪨!</p>
+      <div id="dino-stage" class="dino-stage" role="button" aria-label="Jump">
+        <div class="dino-ground"></div>
+        <div id="dino-player" class="dino-player">🦖</div>
+        <div id="dino-obstacle" class="dino-obstacle" style="left:440px;">🌵</div>
+      </div>
+      <div id="dino-result" class="spell-feedback hidden"></div>
+      <div class="result-actions">
+        <button type="button" id="dino-again-btn" class="btn btn-primary hidden" style="background:linear-gradient(135deg,#f59e0b,#d97706); box-shadow:0 4px 0 #b45309;">Play Again (25 coins)</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    var allSections = [
+      "hub-screen",
+      "math-start-screen", "math-quiz-screen", "math-results-screen", "math-history-screen",
+      "spell-start-screen", "spell-quiz-screen", "spell-results-screen", "spell-history-screen",
+      "arcade-screen", "chest-screen", "stars-screen", "dino-screen"
+    ];
+    function showScreen(id) {
+      for (var i = 0; i < allSections.length; i++) {
+        document.getElementById(allSections[i]).classList.add("hidden");
+      }
+      document.getElementById(id).classList.remove("hidden");
+      if (id === "hub-screen") { if (typeof updateHubNudge === "function") updateHubNudge(); if (typeof setCoins === "function") setCoins(getCoins()); }
+    }
+
+    document.getElementById("go-math-btn").addEventListener("click", function () { showScreen("math-start-screen"); });
+    document.getElementById("go-spell-btn").addEventListener("click", function () { showScreen("spell-start-screen"); });
+    document.getElementById("math-to-hub").addEventListener("click", function () { showScreen("hub-screen"); });
+    document.getElementById("spell-to-hub").addEventListener("click", function () { showScreen("hub-screen"); });
+    document.getElementById("math-res-hub-btn").addEventListener("click", function () { showScreen("hub-screen"); });
+    document.getElementById("spell-res-hub-btn").addEventListener("click", function () { showScreen("hub-screen"); });
+
+    // ==================== MATH (TimesDash) ====================
+    var MATH_KEY = "timesdash_history_v1";
+    var mSeconds = 5, mEmoji = "🐱", mName = "Cat";
+    var mTables = [2,3,4,5,6,7,8,9,10,11,12];
+    var mTotal = mTables.length * 11;
+    var mQuestions = [], mMissed = [], mMissedKeys = [];
+    var mIdx = 0, mCorrect = 0, mWrong = 0, mTimeout = 0, mTimer = null, mStart = 0, mLocked = false, mEndedEarly = false;
+    var mHistReturn = "math-start-screen";
+
+    function mUpdateSetup() {
+      document.getElementById("math-setup-summary").textContent =
+        "Tables 2 through 12 (×2 to ×12) · " + mTotal + " questions · " + mSeconds + "s per question";
+    }
+    var tBtns = document.querySelectorAll("#timer-options .pill-btn");
+    for (var i = 0; i < tBtns.length; i++) {
+      (function (b) {
+        b.addEventListener("click", function () {
+          for (var j = 0; j < tBtns.length; j++) tBtns[j].classList.remove("active");
+          b.classList.add("active");
+          mSeconds = Number(b.getAttribute("data-sec"));
+          mUpdateSetup();
+        });
+      })(tBtns[i]);
+    }
+    var fBtns = document.querySelectorAll("#face-options .face-btn");
+    for (var i = 0; i < fBtns.length; i++) {
+      (function (b) {
+        b.addEventListener("click", function () {
+          for (var j = 0; j < fBtns.length; j++) fBtns[j].classList.remove("active");
+          b.classList.add("active");
+          mEmoji = b.getAttribute("data-emoji");
+          mName = b.getAttribute("data-name");
+        });
+      })(fBtns[i]);
+    }
+
+    function loadJSON(key) {
+      try {
+        var r = localStorage.getItem(key);
+        if (!r) return { runs: [], mistakes: {} };
+        var p = JSON.parse(r);
+        return { runs: Array.isArray(p.runs) ? p.runs : [], mistakes: p.mistakes || {} };
+      } catch (e) { return { runs: [], mistakes: {} }; }
+    }
+    function saveJSON(key, run, keys) {
+      try {
+        var d = loadJSON(key);
+        d.runs.unshift(run);
+        if (d.runs.length > 50) d.runs = d.runs.slice(0, 50);
+        for (var i = 0; i < keys.length; i++) d.mistakes[keys[i]] = (d.mistakes[keys[i]] || 0) + 1;
+        localStorage.setItem(key, JSON.stringify(d));
+      } catch (e) {}
+    }
+
+    function mStartQuiz() {
+      clearInterval(mTimer);
+      mQuestions = [];
+      for (var i = 0; i < mTables.length; i++) {
+        for (var b = 2; b <= 12; b++) mQuestions.push({ a: mTables[i], b: b, answer: mTables[i] * b });
+      }
+      for (var k = mQuestions.length - 1; k > 0; k--) {
+        var j = Math.floor(Math.random() * (k + 1));
+        var tmp = mQuestions[k]; mQuestions[k] = mQuestions[j]; mQuestions[j] = tmp;
+      }
+      mMissed = []; mMissedKeys = []; mIdx = 0; mCorrect = 0; mWrong = 0; mTimeout = 0; mLocked = false;
+      document.getElementById("math-animal-runner").textContent = mEmoji;
+      document.getElementById("math-status").textContent = "";
+      showScreen("math-quiz-screen");
+      mRenderQ();
+    }
+
+    function mRenderQ() {
+      if (mIdx >= mQuestions.length) { mFinish(false); return; }
+      mLocked = false;
+      var q = mQuestions[mIdx];
+      var pct = Math.round((mIdx / mQuestions.length) * 100);
+      document.getElementById("math-counter").textContent = "Question " + (mIdx + 1) + " of " + mQuestions.length;
+      document.getElementById("math-pct").textContent = pct + "%";
+      document.getElementById("math-animal-fill").style.width = pct + "%";
+      document.getElementById("math-animal-runner").style.left = pct + "%";
+      document.getElementById("math-question").textContent = q.a + " × " + q.b + " = ?";
+
+      var choices = [q.answer];
+      var offsets = [-q.a, q.a, -q.b, q.b, -1, 1, -2, 2, 10, -10];
+      while (choices.length < 4) {
+        var c = q.answer + offsets[Math.floor(Math.random() * offsets.length)];
+        if (c > 0 && choices.indexOf(c) === -1) choices.push(c);
+        else if (choices.indexOf(q.answer + choices.length + 1) === -1) choices.push(q.answer + choices.length + 1);
+      }
+      for (var i = choices.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = choices[i]; choices[i] = choices[j]; choices[j] = t;
+      }
+      var box = document.getElementById("math-options");
+      box.innerHTML = "";
+      for (var i = 0; i < choices.length; i++) {
+        (function (ch) {
+          var btn = document.createElement("button");
+          btn.type = "button"; btn.className = "option-btn"; btn.textContent = ch;
+          btn.addEventListener("click", function () { mAnswer(ch, btn); });
+          box.appendChild(btn);
+        })(choices[i]);
+      }
+      clearInterval(mTimer);
+      var lim = mSeconds * 1000;
+      mStart = Date.now();
+      var tEl = document.getElementById("math-timer-text");
+      var fEl = document.getElementById("math-timer-fill");
+      tEl.classList.remove("warning"); fEl.style.background = "linear-gradient(90deg, #0ea5e9, #2563eb)";
+      mTimer = setInterval(function () {
+        var rem = Math.max(0, lim - (Date.now() - mStart));
+        tEl.textContent = (rem / 1000).toFixed(1) + "s";
+        fEl.style.width = (rem / lim * 100) + "%";
+        if (rem <= 1500) { tEl.classList.add("warning"); fEl.style.background = "#dc2626"; }
+        if (rem <= 0) { clearInterval(mTimer); mHandleTimeout(); }
+      }, 50);
+    }
+
+    function mAnswer(sel, btn) {
+      if (mLocked) return; mLocked = true; clearInterval(mTimer);
+      var q = mQuestions[mIdx];
+      var btns = document.querySelectorAll("#math-options .option-btn");
+      if (sel === q.answer) { mCorrect++; addCoins(1); btn.classList.add("correct"); }
+      else {
+        mWrong++;
+        mMissedKeys.push(q.a + " × " + q.b);
+        mMissed.push(q.a + " × " + q.b + " = " + q.answer + " (answered " + sel + ")");
+        btn.classList.add("wrong");
+        for (var i = 0; i < btns.length; i++) if (Number(btns[i].textContent) === q.answer) btns[i].classList.add("correct");
+      }
+      setTimeout(function () { mIdx++; mRenderQ(); }, 350);
+    }
+    function mHandleTimeout() {
+      if (mLocked) return; mLocked = true;
+      var q = mQuestions[mIdx];
+      mTimeout++; mMissedKeys.push(q.a + " × " + q.b);
+      mMissed.push(q.a + " × " + q.b + " = " + q.answer + " (timed out)");
+      mIdx++; mRenderQ();
+    }
+    function mFinish(early) {
+      clearInterval(mTimer); mEndedEarly = early;
+      var att = mCorrect + mWrong;
+      var acc = att > 0 ? Math.round((mCorrect / att) * 100) : 0;
+      var ov = Math.round((mCorrect / mQuestions.length) * 100);
+      document.getElementById("math-res-badge").textContent = early ? "Quiz Ended Early" : "Quiz Complete";
+      document.getElementById("math-res-title").textContent = mEmoji + " Your results";
+      document.getElementById("math-res-pct").textContent = ov + "%";
+      document.getElementById("math-res-cap").textContent = mCorrect + " correct out of " + mQuestions.length + " total questions";
+      document.getElementById("m-attempted").textContent = att;
+      document.getElementById("m-correct").textContent = mCorrect;
+      document.getElementById("m-wrong").textContent = mWrong;
+      document.getElementById("m-timeout").textContent = mTimeout;
+      document.getElementById("m-accuracy").textContent = acc + "%";
+      var mb = document.getElementById("math-missed-box"), ml = document.getElementById("math-missed-list");
+      if (mMissed.length > 0) {
+        mb.classList.remove("hidden"); ml.innerHTML = "";
+        for (var i = 0; i < mMissed.length; i++) {
+          var d = document.createElement("div"); d.className = "missed-item"; d.textContent = mMissed[i]; ml.appendChild(d);
+        }
+      } else mb.classList.add("hidden");
+      if (att + mTimeout > 0) {
+        var now = new Date();
+        var run = {
+          dateLabel: now.toLocaleDateString() + " " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          buddy: mName, buddyEmoji: mEmoji, seconds: mSeconds, endedEarly: early,
+          overallPercent: ov, accuracyPercent: acc, attempted: att, correct: mCorrect, wrong: mWrong, timeout: mTimeout
+        };
+        saveJSON(MATH_KEY, run, mMissedKeys);
+        markPlayedToday("math");
+        if (!early) addCoins(25);
+        if (navigator.onLine) {
+          var p = new URLSearchParams();
+          p.append("form-name", "timesdash-results"); p.append("timestamp", run.dateLabel);
+          p.append("buddy", run.buddy); p.append("timer_seconds", String(run.seconds));
+          p.append("ended_early", early ? "Yes" : "No"); p.append("overall_percent", ov + "%");
+          p.append("accuracy_percent", acc + "%"); p.append("attempted", String(att));
+          p.append("correct", String(mCorrect)); p.append("wrong", String(mWrong));
+          p.append("timed_out", String(mTimeout)); p.append("missed_facts", mMissedKeys.join(", ") || "None");
+          fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: p.toString() }).catch(function(){});
+        }
+      }
+      showScreen("math-results-screen");
+    }
+
+    function mRenderHistory(from) {
+      mHistReturn = from;
+      var d = loadJSON(MATH_KEY);
+      var tc = document.getElementById("math-top-mistakes"), rl = document.getElementById("math-recent-list");
+      var ent = Object.keys(d.mistakes).map(function (k) { return { k: k, c: d.mistakes[k] }; }).sort(function (a, b) { return b.c - a.c; });
+      tc.innerHTML = ent.length ? "" : '<span style="font-size:13px;color:#64748b;">No mistakes yet!</span>';
+      ent.slice(0, 15).forEach(function (e) {
+        var s = document.createElement("span"); s.className = "mistake-chip";
+        s.innerHTML = e.k + ' <span class="mistake-count">' + e.c + '×</span>'; tc.appendChild(s);
+      });
+      rl.innerHTML = d.runs.length ? "" : '<div style="font-size:13px;color:#64748b;">No quizzes yet.</div>';
+      d.runs.forEach(function (r) {
+        var row = document.createElement("div"); row.className = "history-row";
+        row.innerHTML = '<div><strong>' + r.buddyEmoji + ' ' + r.dateLabel + '</strong><div style="font-size:12px;color:#64748b;">' + r.correct + '/' + r.attempted + ' attempted · ' + r.accuracyPercent + '% acc</div></div><strong style="color:#2563eb;font-size:16px;">' + r.overallPercent + '%</strong>';
+        rl.appendChild(row);
+      });
+      showScreen("math-history-screen");
+    }
+
+    document.getElementById("math-start-btn").addEventListener("click", mStartQuiz);
+    document.getElementById("math-restart-btn").addEventListener("click", mStartQuiz);
+    document.getElementById("math-end-btn").addEventListener("click", function () { mFinish(true); });
+    document.getElementById("math-again-btn").addEventListener("click", mStartQuiz);
+    document.getElementById("math-history-btn").addEventListener("click", function () { mRenderHistory("math-start-screen"); });
+    document.getElementById("math-res-history-btn").addEventListener("click", function () { mRenderHistory("math-results-screen"); });
+    document.getElementById("math-hist-back-btn").addEventListener("click", function () { showScreen(mHistReturn); });
+    document.getElementById("math-hist-clear-btn").addEventListener("click", function () {
+      if (confirm("Clear Math history on this device?")) { localStorage.removeItem(MATH_KEY); mRenderHistory(mHistReturn); }
+    });
+
+    // ==================== SPELLING (SpellDash) ====================
+    var SPELL_KEY = "braindash_spelling_v1";
+    var SEEN_KEY = "braindash_spelling_seen_v1";
+    var WORD_BANK = [
+      { w: "fact", d: "Beginner", p: "noun", def: "Something known or proved to be true." },
+      { w: "calm", d: "Beginner", p: "adjective", def: "Free from nervousness, anger, or strong emotion." },
+      { w: "echo", d: "Beginner", p: "noun", def: "A sound reflected off a surface so it is heard again." },
+      { w: "vast", d: "Beginner", p: "adjective", def: "Of very great extent or quantity; immense." },
+      { w: "plot", d: "Beginner", p: "noun", def: "The main sequence of events in a story or play." },
+      { w: "grim", d: "Beginner", p: "adjective", def: "Forbidding, stern, or gloomy." },
+      { w: "rift", d: "Beginner", p: "noun", def: "A crack, split, or serious break in friendly relations." },
+      { w: "soar", d: "Beginner", p: "verb", def: "To fly or rise high in the air." },
+      { w: "pact", d: "Beginner", p: "noun", def: "A formal agreement between individuals or parties." },
+      { w: "haze", d: "Beginner", p: "noun", def: "A slight dimming of the air by dust, smoke, or vapor." },
+      { w: "gasp", d: "Beginner", p: "verb", def: "To inhale sharply from shock or effort." },
+      { w: "loom", d: "Beginner", p: "verb", def: "To appear as a large, shadowy, or threatening shape." },
+      { w: "flaw", d: "Beginner", p: "noun", def: "A mark, fault, or imperfection." },
+      { w: "dusk", d: "Beginner", p: "noun", def: "The darker stage of twilight just before night." },
+      { w: "taut", d: "Beginner", p: "adjective", def: "Stretched or pulled tight; not slack." },
+      { w: "heed", d: "Beginner", p: "verb", def: "To pay close attention to advice or a warning." },
+      { w: "perk", d: "Beginner", p: "noun", def: "An extra advantage, benefit, or privilege." },
+      { w: "gale", d: "Beginner", p: "noun", def: "A very strong wind." },
+      { w: "brim", d: "Beginner", p: "noun", def: "The top outer edge of a cup, bowl, or hat." },
+      { w: "glee", d: "Beginner", p: "noun", def: "Great delight or lively happiness." },
+      { w: "vivid", d: "Beginner", p: "adjective", def: "Producing powerful, clear images in the mind." },
+      { w: "fable", d: "Beginner", p: "noun", def: "A short story, often with animals, teaching a moral." },
+      { w: "rigid", d: "Beginner", p: "adjective", def: "Unable to bend or be forced out of shape; stiff." },
+      { w: "novel", d: "Beginner", p: "noun", def: "A long printed story of fiction." },
+      { w: "orbit", d: "Beginner", p: "noun", def: "The curved path of a planet or satellite around a star." },
+      { w: "brisk", d: "Beginner", p: "adjective", def: "Active, fast, and energetic." },
+      { w: "crisp", d: "Beginner", p: "adjective", def: "Firm, dry, and brittle; fresh and invigorating." },
+      { w: "flare", d: "Beginner", p: "verb", def: "To suddenly burn or shine brightly." },
+      { w: "merge", d: "Beginner", p: "verb", def: "To combine into a single whole." },
+      { w: "quell", d: "Beginner", p: "verb", def: "To put an end to something, typically by force." },
+      { w: "abide", d: "Beginner", p: "verb", def: "To accept or act in accordance with a rule or decision." },
+      { w: "blunt", d: "Beginner", p: "adjective", def: "Having a dull edge, or speaking directly without tact." },
+      { w: "cower", d: "Beginner", p: "verb", def: "To crouch down in fear." },
+      { w: "frail", d: "Beginner", p: "adjective", def: "Weak and delicate." },
+      { w: "haste", d: "Beginner", p: "noun", def: "Excessive speed or urgency of movement." },
+      { w: "loyal", d: "Beginner", p: "adjective", def: "Giving constant support to a person or cause." },
+      { w: "mirth", d: "Beginner", p: "noun", def: "Amusement, especially expressed in laughter." },
+      { w: "noble", d: "Beginner", p: "adjective", def: "Having fine personal qualities or high moral principles." },
+      { w: "plume", d: "Beginner", p: "noun", def: "A long, soft feather or rising column of smoke." },
+      { w: "quest", d: "Beginner", p: "noun", def: "A long or arduous search for something." },
+      { w: "symbol", d: "Beginner", p: "noun", def: "A mark or character representing an idea or object." },
+      { w: "expand", d: "Beginner", p: "verb", def: "To become or make larger or more extensive." },
+      { w: "region", d: "Beginner", p: "noun", def: "An area with definable characteristics." },
+      { w: "border", d: "Beginner", p: "noun", def: "A line separating two countries or areas." },
+      { w: "factor", d: "Beginner", p: "noun", def: "A number or cause that contributes to a result." },
+      { w: "anchor", d: "Beginner", p: "noun", def: "A heavy object dropped to keep a ship in place." },
+      { w: "hazard", d: "Beginner", p: "noun", def: "A danger or source of risk." },
+      { w: "summit", d: "Beginner", p: "noun", def: "The highest point of a hill or mountain." },
+      { w: "voyage", d: "Beginner", p: "noun", def: "A long journey involving travel by sea or space." },
+      { w: "zenith", d: "Beginner", p: "noun", def: "The time at which something is most powerful or successful." },
+      { w: "admire", d: "Beginner", p: "verb", def: "To regard with respect and warm approval." },
+      { w: "breeze", d: "Beginner", p: "noun", def: "A gentle, pleasant wind." },
+      { w: "canvas", d: "Beginner", p: "noun", def: "Strong coarse cloth used for sails or painting." },
+      { w: "decade", d: "Beginner", p: "noun", def: "A period of ten years." },
+      { w: "embark", d: "Beginner", p: "verb", def: "To begin a journey or new venture." },
+      { w: "fossil", d: "Beginner", p: "noun", def: "Preserved remains or trace of ancient life." },
+      { w: "harbor", d: "Beginner", p: "noun", def: "A sheltered place on a coast where ships dock." },
+      { w: "impact", d: "Beginner", p: "noun", def: "A strong effect or the force of a collision." },
+      { w: "kernel", d: "Beginner", p: "noun", def: "The softer inner part of a seed, or central core." },
+      { w: "legend", d: "Beginner", p: "noun", def: "A traditional story sometimes regarded as historical." },
+      { w: "debt", d: "Medium", p: "noun", def: "Something, typically money, that is owed or due." },
+      { w: "ache", d: "Medium", p: "noun", def: "A continuous or prolonged dull pain." },
+      { w: "myth", d: "Medium", p: "noun", def: "A traditional story explaining natural or social events." },
+      { w: "cede", d: "Medium", p: "verb", def: "To give up power or territory." },
+      { w: "heir", d: "Medium", p: "noun", def: "A person legally entitled to property or rank." },
+      { w: "boon", d: "Medium", p: "noun", def: "A thing that is helpful or beneficial." },
+      { w: "wary", d: "Medium", p: "adjective", def: "Feeling or showing caution about possible dangers." },
+      { w: "bane", d: "Medium", p: "noun", def: "A cause of great distress or annoyance." },
+      { w: "trek", d: "Medium", p: "noun", def: "A long, tiring journey, especially on foot." },
+      { w: "lull", d: "Medium", p: "noun", def: "A temporary interval of quiet or calm." },
+      { w: "siege", d: "Medium", p: "noun", def: "A military operation surrounding a place to compel surrender." },
+      { w: "genre", d: "Medium", p: "noun", def: "A category of artistic, musical, or literary work." },
+      { w: "gauge", d: "Medium", p: "verb", def: "To estimate or measure the amount or level of something." },
+      { w: "vigil", d: "Medium", p: "noun", def: "A period of keeping awake during the night to watch." },
+      { w: "chasm", d: "Medium", p: "noun", def: "A deep fissure or gap in the earth or rock." },
+      { w: "motif", d: "Medium", p: "noun", def: "A recurring feature or dominant idea in a work." },
+      { w: "feral", d: "Medium", p: "adjective", def: "In a wild state, especially after escaping captivity." },
+      { w: "crave", d: "Medium", p: "verb", def: "To feel a powerful desire for something." },
+      { w: "subtle", d: "Medium", p: "adjective", def: "So delicate or precise as to be difficult to notice." },
+      { w: "candor", d: "Medium", p: "noun", def: "The quality of being open and honest in expression." },
+      { w: "fiasco", d: "Medium", p: "noun", def: "A complete failure, especially a humiliating one." },
+      { w: "beacon", d: "Medium", p: "noun", def: "A light or fire set up high as a warning or guide." },
+      { w: "clause", d: "Medium", p: "noun", def: "A unit of grammar containing a subject and predicate." },
+      { w: "fervor", d: "Medium", p: "noun", def: "Intense and passionate feeling." },
+      { w: "havoc", d: "Medium", p: "noun", def: "Widespread destruction or devastation." },
+      { w: "banish", d: "Medium", p: "verb", def: "To send someone away from a place as punishment." },
+      { w: "mentor", d: "Medium", p: "noun", def: "An experienced and trusted adviser." },
+      { w: "aspect", d: "Medium", p: "noun", def: "A particular part or feature of something." },
+      { w: "abrupt", d: "Medium", p: "adjective", def: "Sudden and unexpected." },
+      { w: "enigma", d: "Medium", p: "noun", def: "A person or thing that is mysterious or puzzling." },
+      { w: "quay", d: "Expert", p: "noun", def: "A concrete or stone platform along water for loading ships." },
+      { w: "mien", d: "Expert", p: "noun", def: "A person's look or manner reflecting mood or character." },
+      { w: "lynx", d: "Expert", p: "noun", def: "A wild cat with tufted ears and a short tail." },
+      { w: "feud", d: "Expert", p: "noun", def: "A prolonged and bitter quarrel or dispute." },
+      { w: "gist", d: "Expert", p: "noun", def: "The substance or essence of a speech or text." },
+      { w: "choir", d: "Expert", p: "noun", def: "An organized group of singers." },
+      { w: "epoch", d: "Expert", p: "noun", def: "A particular period of time in history or a person's life." },
+      { w: "naive", d: "Expert", p: "adjective", def: "Showing a lack of experience, wisdom, or judgment." },
+      { w: "abyss", d: "Expert", p: "noun", def: "A deep or seemingly bottomless chasm." },
+      { w: "glyph", d: "Expert", p: "noun", def: "A hieroglyphic character or carved symbol." },
+      { w: "rouge", d: "Expert", p: "noun", def: "A red powder or cream used as a cosmetic." },
+      { w: "nexus", d: "Expert", p: "noun", def: "A connection linking two or more things." },
+      { w: "ethos", d: "Expert", p: "noun", def: "The characteristic spirit of a culture, era, or community." },
+      { w: "canny", d: "Expert", p: "adjective", def: "Having or showing shrewdness and good judgment." },
+      { w: "knack", d: "Expert", p: "noun", def: "An acquired or natural skill at performing a task." },
+      { w: "psalm", d: "Expert", p: "noun", def: "A sacred song or hymn." },
+      { w: "knell", d: "Expert", p: "noun", def: "The sound of a bell, especially when rung solemnly." },
+      { w: "dirge", d: "Expert", p: "noun", def: "A mournful song, piece of music, or poem." },
+      { w: "phylum", d: "Expert", p: "noun", def: "A principal biological rank below kingdom and above class." },
+      { w: "zealot", d: "Expert", p: "noun", def: "A person who is fanatical in pursuit of ideals." },
+      { w: "scheme", d: "Expert", p: "noun", def: "A large-scale systematic plan or arrangement." },
+      { w: "opaque", d: "Expert", p: "adjective", def: "Not able to be seen through; not transparent." },
+      { w: "rhythm", d: "Expert", p: "noun", def: "A strong, regular repeated pattern of movement or sound." },
+      { w: "cipher", d: "Expert", p: "noun", def: "A secret or disguised way of writing; a code." },
+      { w: "facade", d: "Expert", p: "noun", def: "The face of a building, or a deceptive outward appearance." },
+      { w: "malice", d: "Expert", p: "noun", def: "The intention or desire to do evil; ill will." },
+      { w: "quorum", d: "Expert", p: "noun", def: "The minimum number of members needed to conduct business." },
+      { w: "utopia", d: "Expert", p: "noun", def: "An imagined place or state where everything is perfect." },
+      { w: "zephyr", d: "Expert", p: "noun", def: "A soft, gentle breeze." },
+      { w: "adroit", d: "Expert", p: "adjective", def: "Clever or skillful in using the hands or mind." }
+    ];
+
+    var sLen = "all", sDiff = "Beginner";
+    var sPool = [], sCurrent = null, sAttempted = 0, sCorrect = 0, sWrong = 0, sMissed = [], sMissedKeys = [], sChecked = false, sSessionSeen = [];
+    var sHistReturn = "spell-start-screen";
+
+    var slBtns = document.querySelectorAll("#spell-len-options .pill-btn");
+    for (var i = 0; i < slBtns.length; i++) {
+      (function (b) {
+        b.addEventListener("click", function () {
+          for (var j = 0; j < slBtns.length; j++) slBtns[j].classList.remove("active");
+          b.classList.add("active");
+          sLen = b.getAttribute("data-len");
+        });
+      })(slBtns[i]);
+    }
+    var sdBtns = document.querySelectorAll("#spell-diff-options .pill-btn");
+    for (var i = 0; i < sdBtns.length; i++) {
+      (function (b) {
+        b.addEventListener("click", function () {
+          for (var j = 0; j < sdBtns.length; j++) sdBtns[j].classList.remove("active");
+          b.classList.add("active");
+          sDiff = b.getAttribute("data-diff");
+        });
+      })(sdBtns[i]);
+    }
+
+    var preferredUsVoice = null;
+
+    function pickUsVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      var voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+
+      var exactUs = voices.filter(function (v) { return v.lang === "en-US"; });
+      var googleUs = exactUs.filter(function (v) { return /google/i.test(v.name); });
+      preferredUsVoice = googleUs[0] || exactUs[0] || null;
+      return preferredUsVoice;
+    }
+
+    if ("speechSynthesis" in window && "onvoiceschanged" in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = pickUsVoice;
+    }
+
+    function speakWord(text) {
+      var btn = document.getElementById("spell-speak-btn");
+      if (btn) {
+        btn.classList.remove("casting");
+        void btn.offsetWidth;
+        btn.classList.add("casting");
+      }
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        var voice = preferredUsVoice || pickUsVoice();
+        if (voice) u.voice = voice;
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function loadSeenWords() {
+      try {
+        var raw = localStorage.getItem(SEEN_KEY);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function saveSeenWord(word) {
+      try {
+        var seen = loadSeenWords();
+        if (seen.indexOf(word) === -1) {
+          seen.push(word);
+          localStorage.setItem(SEEN_KEY, JSON.stringify(seen));
+        }
+      } catch (e) {}
+    }
+    function clearSeenWordsForFilter(filterList) {
+      try {
+        var seen = loadSeenWords();
+        var filterWords = filterList.map(function (x) { return x.w; });
+        var remaining = seen.filter(function (w) { return filterWords.indexOf(w) === -1; });
+        localStorage.setItem(SEEN_KEY, JSON.stringify(remaining));
+      } catch (e) {}
+    }
+    function sBuildPool() {
+      var list = WORD_BANK.filter(function (x) {
+        var lenOk = (sLen === "all") || (x.w.length === Number(sLen));
+        var diffOk = (x.d === sDiff);
+        return lenOk && diffOk;
+      });
+      if (!list.length) {
+        list = WORD_BANK.filter(function (x) { return (sLen === "all") || (x.w.length === Number(sLen)); });
+      }
+      // First avoid words seen across all sessions
+      var seen = loadSeenWords();
+      var unseen = list.filter(function (x) { return seen.indexOf(x.w) === -1; });
+      // Also guarantee we do not repeat words already shown in the current session
+      if (!unseen.length) {
+        var notThisSession = list.filter(function (x) { return sSessionSeen.indexOf(x.w) === -1; });
+        if (notThisSession.length) {
+          unseen = notThisSession;
+        } else {
+          // If the entire bucket was exhausted, reset only this bucket's seen list
+          clearSeenWordsForFilter(list);
+          sSessionSeen = [];
+          unseen = list.slice();
+        }
+      }
+      for (var k = unseen.length - 1; k > 0; k--) {
+        var j = Math.floor(Math.random() * (k + 1));
+        var t = unseen[k]; unseen[k] = unseen[j]; unseen[j] = t;
+      }
+      return unseen;
+    }
+
+    function sStart() {
+      sPool = sBuildPool();
+      sAttempted = 0; sCorrect = 0; sWrong = 0; sMissed = []; sMissedKeys = []; sSessionSeen = [];
+      document.getElementById("spell-status").textContent = "";
+      showScreen("spell-quiz-screen");
+      sNextWord();
+    }
+
+    function sNextWord() {
+      if (!sPool.length) sPool = sBuildPool();
+      sCurrent = sPool.pop();
+      saveSeenWord(sCurrent.w);
+      if (sSessionSeen.indexOf(sCurrent.w) === -1) sSessionSeen.push(sCurrent.w);
+      sChecked = false;
+      document.getElementById("spell-counter").textContent = "Attempted: " + sAttempted;
+      document.getElementById("spell-tag").textContent = sCurrent.d + " · " + sCurrent.w.length + " letters";
+      document.getElementById("spell-pos").textContent = sCurrent.p;
+      document.getElementById("spell-def").textContent = sCurrent.def;
+      var inp = document.getElementById("spell-input");
+      inp.value = ""; inp.disabled = false; inp.focus();
+      document.getElementById("spell-feedback").classList.add("hidden");
+      document.getElementById("spell-check-btn").classList.remove("hidden");
+      document.getElementById("spell-next-btn").classList.add("hidden");
+      speakWord(sCurrent.w);
+    }
+
+    function sCheck() {
+      if (sChecked || !sCurrent) return;
+      var typed = document.getElementById("spell-input").value.trim().toLowerCase();
+      if (!typed) return;
+      sChecked = true;
+      sAttempted++;
+      document.getElementById("spell-input").disabled = true;
+      var fb = document.getElementById("spell-feedback");
+      fb.classList.remove("hidden", "ok", "bad");
+      if (typed === sCurrent.w.toLowerCase()) {
+        sCorrect++;
+        var earned = (sCurrent.d === "Expert") ? 10 : ((sCurrent.d === "Medium") ? 5 : 2);
+        addCoins(earned);
+        fb.classList.add("ok");
+        fb.textContent = "✨ Spot on! " + sCurrent.w + " (+" + earned + " 🪙)";
+      } else {
+        sWrong++;
+        sMissedKeys.push(sCurrent.w);
+        sMissed.push(sCurrent.w + " (typed: " + typed + ")");
+        fb.classList.add("bad");
+        fb.textContent = "Not quite — correct spelling: " + sCurrent.w;
+      }
+      document.getElementById("spell-counter").textContent = "Attempted: " + sAttempted;
+      document.getElementById("spell-check-btn").classList.add("hidden");
+      document.getElementById("spell-next-btn").classList.remove("hidden");
+    }
+
+    function sFinish() {
+      var acc = sAttempted > 0 ? Math.round((sCorrect / sAttempted) * 100) : 0;
+      document.getElementById("spell-res-pct").textContent = acc + "%";
+      document.getElementById("spell-res-cap").textContent = sCorrect + " correct out of " + sAttempted + " attempted";
+      document.getElementById("s-attempted").textContent = sAttempted;
+      document.getElementById("s-correct").textContent = sCorrect;
+      document.getElementById("s-wrong").textContent = sWrong;
+      document.getElementById("s-meta").textContent = sDiff + " · " + (sLen === "all" ? "Any" : sLen + " letters");
+      var mb = document.getElementById("spell-missed-box"), ml = document.getElementById("spell-missed-list");
+      if (sMissed.length > 0) {
+        mb.classList.remove("hidden"); ml.innerHTML = "";
+        sMissed.forEach(function (txt) {
+          var d = document.createElement("div"); d.className = "missed-item"; d.textContent = txt; ml.appendChild(d);
+        });
+      } else mb.classList.add("hidden");
+      if (sAttempted > 0) {
+        var now = new Date();
+        var run = {
+          dateLabel: now.toLocaleDateString() + " " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          difficulty: sDiff, lengthFilter: sLen, accuracyPercent: acc,
+          attempted: sAttempted, correct: sCorrect, wrong: sWrong
+        };
+        saveJSON(SPELL_KEY, run, sMissedKeys);
+        markPlayedToday("spell");
+        if (navigator.onLine) {
+          var p = new URLSearchParams();
+          p.append("form-name", "braindash-spelling"); p.append("timestamp", run.dateLabel);
+          p.append("difficulty", sDiff); p.append("length_filter", sLen);
+          p.append("accuracy_percent", acc + "%"); p.append("attempted", String(sAttempted));
+          p.append("correct", String(sCorrect)); p.append("wrong", String(sWrong));
+          p.append("missed_words", sMissedKeys.join(", ") || "None");
+          fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: p.toString() }).catch(function(){});
+        }
+      }
+      showScreen("spell-results-screen");
+    }
+
+    function sRenderHistory(from) {
+      sHistReturn = from;
+      var d = loadJSON(SPELL_KEY);
+      var tc = document.getElementById("spell-top-mistakes"), rl = document.getElementById("spell-recent-list");
+      var ent = Object.keys(d.mistakes).map(function (k) { return { k: k, c: d.mistakes[k] }; }).sort(function (a, b) { return b.c - a.c; });
+      tc.innerHTML = ent.length ? "" : '<span style="font-size:13px;color:#64748b;">No mistakes yet!</span>';
+      ent.slice(0, 15).forEach(function (e) {
+        var s = document.createElement("span"); s.className = "mistake-chip";
+        s.innerHTML = e.k + ' <span class="mistake-count">' + e.c + '×</span>'; tc.appendChild(s);
+      });
+      rl.innerHTML = d.runs.length ? "" : '<div style="font-size:13px;color:#64748b;">No sessions yet.</div>';
+      d.runs.forEach(function (r) {
+        var row = document.createElement("div"); row.className = "history-row";
+        row.innerHTML = '<div><strong>' + r.dateLabel + '</strong><div style="font-size:12px;color:#64748b;">' + r.correct + '/' + r.attempted + ' attempted · ' + r.difficulty + '</div></div><strong style="color:#7c3aed;font-size:16px;">' + r.accuracyPercent + '%</strong>';
+        rl.appendChild(row);
+      });
+      showScreen("spell-history-screen");
+    }
+
+    document.getElementById("spell-start-btn").addEventListener("click", sStart);
+    document.getElementById("spell-speak-btn").addEventListener("click", function () { if (sCurrent) speakWord(sCurrent.w); });
+    document.getElementById("spell-check-btn").addEventListener("click", sCheck);
+    document.getElementById("spell-next-btn").addEventListener("click", sNextWord);
+    document.getElementById("spell-skip-btn").addEventListener("click", sNextWord);
+    document.getElementById("spell-end-btn").addEventListener("click", sFinish);
+    document.getElementById("spell-again-btn").addEventListener("click", sStart);
+    document.getElementById("spell-input").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { if (sChecked) sNextWord(); else sCheck(); }
+    });
+    document.getElementById("spell-history-btn").addEventListener("click", function () { sRenderHistory("spell-start-screen"); });
+    document.getElementById("spell-res-history-btn").addEventListener("click", function () { sRenderHistory("spell-results-screen"); });
+    document.getElementById("spell-hist-back-btn").addEventListener("click", function () { showScreen(sHistReturn); });
+    document.getElementById("spell-hist-clear-btn").addEventListener("click", function () {
+      if (confirm("Clear Spelling history on this device?")) { localStorage.removeItem(SPELL_KEY); localStorage.removeItem(SEEN_KEY); sRenderHistory(sHistReturn); }
+    });
+
+    function makeSnapshot(title, subtitle, pct, cap, rows, missed, color, statusId, filename) {
+      var w = 720, h = 480 + (missed.length ? 50 + Math.min(missed.length, 10) * 28 : 0);
+      var c = document.createElement("canvas"); c.width = w; c.height = h;
+      var ctx = c.getContext("2d");
+      ctx.fillStyle = "#f8fafc"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#fff"; ctx.fillRect(24, 24, w - 48, h - 48);
+      ctx.fillStyle = "#0f172a"; ctx.font = "bold 30px sans-serif"; ctx.fillText(title, 52, 86);
+      ctx.fillStyle = "#64748b"; ctx.font = "17px sans-serif"; ctx.fillText(subtitle, 52, 118);
+      ctx.fillStyle = "#f8fafc"; ctx.fillRect(52, 140, w - 104, 110);
+      ctx.fillStyle = color; ctx.font = "bold 52px sans-serif"; ctx.textAlign = "center"; ctx.fillText(pct, w / 2, 200);
+      ctx.fillStyle = "#64748b"; ctx.font = "17px sans-serif"; ctx.fillText(cap, w / 2, 232);
+      ctx.textAlign = "left";
+      var y = 292;
+      rows.forEach(function (r) {
+        ctx.fillStyle = "#334155"; ctx.font = "19px sans-serif"; ctx.fillText(r[0], 56, y);
+        ctx.fillStyle = "#0f172a"; ctx.font = "bold 19px sans-serif"; ctx.textAlign = "right"; ctx.fillText(r[1], w - 56, y);
+        ctx.textAlign = "left"; y += 36;
+      });
+      if (missed.length) {
+        y += 10; ctx.fillStyle = "#0f172a"; ctx.font = "bold 18px sans-serif"; ctx.fillText("To practice:", 56, y); y += 26;
+        ctx.fillStyle = "#dc2626"; ctx.font = "16px sans-serif";
+        missed.slice(0, 10).forEach(function (m) { ctx.fillText("• " + m, 64, y); y += 26; });
+      }
+      c.toBlob(function (blob) {
+        if (!blob) return;
+        var f = new File([blob], filename, { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) {
+          navigator.share({ files: [f], title: title }).catch(function(){});
+        } else {
+          var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+          document.getElementById(statusId).textContent = "Snapshot saved as " + filename;
+        }
+      }, "image/png");
+    }
+
+    document.getElementById("math-share-btn").addEventListener("click", function () {
+      var att = mCorrect + mWrong, acc = att > 0 ? Math.round((mCorrect / att) * 100) : 0;
+      var ov = Math.round((mCorrect / mQuestions.length) * 100);
+      makeSnapshot("TimesDash Report", "Tables 2–12 · " + mSeconds + "s timer", ov + "%",
+        mCorrect + " / " + mQuestions.length + " total",
+        [["Attempted", String(att)], ["Correct", String(mCorrect)], ["Wrong", String(mWrong)], ["Accuracy", acc + "%"]],
+        mMissed, "#2563eb", "math-status", "timesdash-report.png");
+    });
+
+    document.getElementById("spell-share-btn").addEventListener("click", function () {
+      var acc = sAttempted > 0 ? Math.round((sCorrect / sAttempted) * 100) : 0;
+      makeSnapshot("SpellDash Report", sDiff + " · " + (sLen === "all" ? "Any length" : sLen + " letters"), acc + "%",
+        sCorrect + " correct out of " + sAttempted + " attempted",
+        [["Words attempted", String(sAttempted)], ["Correct", String(sCorrect)], ["Wrong", String(sWrong)]],
+        sMissed, "#7c3aed", "spell-status", "spelldash-report.png");
+    });
+
+
+    // ==================== IN-APP DAILY NUDGE (localStorage) ====================
+    var NUDGE_KEY = "braindash_last_played_v1";
+    function markPlayedToday(mode) {
+      try {
+        var today = new Date().toISOString().slice(0, 10);
+        var data = {};
+        var raw = localStorage.getItem(NUDGE_KEY);
+        if (raw) data = JSON.parse(raw) || {};
+        data[mode] = today;
+        localStorage.setItem(NUDGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+    function updateHubNudge() {
+      var el = document.getElementById("hub-nudge");
+      var icon = document.getElementById("hub-nudge-icon");
+      var text = document.getElementById("hub-nudge-text");
+      if (!el || !icon || !text) return;
+      try {
+        var today = new Date().toISOString().slice(0, 10);
+        var data = {};
+        var raw = localStorage.getItem(NUDGE_KEY);
+        if (raw) data = JSON.parse(raw) || {};
+        var didMath = data.math === today;
+        var didSpell = data.spell === today;
+        el.classList.remove("hidden", "done");
+        if (didMath && didSpell) {
+          el.classList.add("done");
+          icon.textContent = "🎉";
+          text.textContent = "Awesome! You practiced both TimesDash and SpellDash today.";
+        } else if (!didMath && !didSpell) {
+          icon.textContent = "🦊";
+          text.textContent = "Daily nudge: Ready for a quick 5-minute TimesDash or SpellDash round today?";
+        } else if (!didSpell) {
+          icon.textContent = "🪄";
+          text.textContent = "Nice math work! Try a quick SpellDash round to finish today's streak.";
+        } else {
+          icon.textContent = "🐯";
+          text.textContent = "Great spelling! Try one quick TimesDash round to finish today's streak.";
+        }
+      } catch (e) {}
+    }
+    updateHubNudge();
+
+
+    // ==================== GOLD COINS & FOX ARCADE ====================
+    var COINS_KEY = "braindash_coins_v1";
+    var STAR_BEST_KEY = "braindash_star_best_v1";
+    var DINO_BEST_KEY = "braindash_dino_best_v1";
+
+    function getCoins() {
+      try {
+        var v = Number(localStorage.getItem(COINS_KEY) || "0");
+        return isNaN(v) || v < 0 ? 0 : Math.floor(v);
+      } catch (e) { return 0; }
+    }
+    function setCoins(n) {
+      var val = Math.max(0, Math.floor(n));
+      try { localStorage.setItem(COINS_KEY, String(val)); } catch (e) {}
+      var h = document.getElementById("hub-coin-val");
+      var a = document.getElementById("arcade-coin-val");
+      var c = document.getElementById("chest-coin-val");
+      if (h) h.textContent = String(val);
+      if (a) a.textContent = "🪙 " + val;
+      if (c) c.textContent = "🪙 " + val;
+    }
+    function addCoins(delta) { setCoins(getCoins() + delta); }
+
+    function refreshArcadeUI() {
+  
+    // ---- Dino Dash (25 coins) ----
+    var dinoRunning = false, dinoFrame = null, dinoScore = 0, dinoSpeed = 5.2;
+    var dinoY = 0, dinoVy = 0, dinoObsX = 440, dinoObsEmoji = "🌵", dinoPassed = false;
+
+    function updateDinoBestBadge(best) {
+      var el = document.getElementById("dino-best-pill");
+      if (el) el.textContent = "Best: " + best;
+    }
+
+    function stopDinoGame() {
+      dinoRunning = false;
+      if (dinoFrame) cancelAnimationFrame(dinoFrame);
+      dinoFrame = null;
+    }
+
+    function triggerDinoJump() {
+      if (!dinoRunning) return;
+      if (dinoY <= 0.5) {
+        dinoVy = 11.5;
+      }
+    }
+
+    function startDinoGame() {
+      if (getCoins() < DINO_COST) {
+        document.getElementById("arcade-status").textContent = "Need 25 coins! Play TimesDash or SpellDash to earn more.";
+        return;
+      }
+      addCoins(-DINO_COST);
+      stopDinoGame();
+
+      var best = 0;
+      try { best = Number(localStorage.getItem(DINO_BEST_KEY) || "0") || 0; } catch (e) {}
+      updateDinoBestBadge(best);
+
+      dinoScore = 0;
+      dinoSpeed = 5.4;
+      dinoY = 0;
+      dinoVy = 0;
+      var stage = document.getElementById("dino-stage");
+      var sw = (stage && stage.clientWidth) ? stage.clientWidth : 420;
+      dinoObsX = sw + 20;
+      dinoObsEmoji = Math.random() < 0.5 ? "🌵" : "🪨";
+      dinoPassed = false;
+
+      document.getElementById("dino-score-text").textContent = "Score: 0";
+      document.getElementById("dino-result").classList.add("hidden");
+      document.getElementById("dino-again-btn").classList.add("hidden");
+      var obsEl = document.getElementById("dino-obstacle");
+      obsEl.textContent = dinoObsEmoji;
+      obsEl.style.left = dinoObsX + "px";
+      document.getElementById("dino-player").style.bottom = "31px";
+
+      dinoRunning = true;
+      showScreen("dino-screen");
+
+      function step() {
+        if (!dinoRunning) return;
+        var playerEl = document.getElementById("dino-player");
+        var obsEl = document.getElementById("dino-obstacle");
+        var swNow = (stage && stage.clientWidth) ? stage.clientWidth : 420;
+
+        // Jump physics
+        if (dinoY > 0 || dinoVy > 0) {
+          dinoY += dinoVy;
+          dinoVy -= 0.65;
+          if (dinoY <= 0) {
+            dinoY = 0;
+            dinoVy = 0;
+          }
+        }
+        playerEl.style.bottom = (31 + dinoY) + "px";
+
+        // Obstacle movement
+        dinoObsX -= dinoSpeed;
+        if (!dinoPassed && dinoObsX < 26) {
+          dinoPassed = true;
+          dinoScore++;
+          dinoSpeed = Math.min(10.5, dinoSpeed + 0.18);
+          document.getElementById("dino-score-text").textContent = "Score: " + dinoScore;
+        }
+        if (dinoObsX < -42) {
+          dinoObsX = swNow + 20 + Math.random() * 90;
+          dinoObsEmoji = Math.random() < 0.5 ? "🌵" : "🪨";
+          obsEl.textContent = dinoObsEmoji;
+          dinoPassed = false;
+        }
+        obsEl.style.left = dinoObsX + "px";
+
+        // Simple hitbox check
+        var hitX = dinoObsX > 14 && dinoObsX < 56;
+        var hitY = dinoY < 26;
+        if (hitX && hitY) {
+          stopDinoGame();
+          var prevBest = 0;
+          try { prevBest = Number(localStorage.getItem(DINO_BEST_KEY) || "0") || 0; } catch (e) {}
+          var isNew = dinoScore > prevBest;
+          if (isNew) {
+            prevBest = dinoScore;
+            try { localStorage.setItem(DINO_BEST_KEY, String(prevBest)); } catch (e) {}
+          }
+          updateDinoBestBadge(prevBest);
+          var res = document.getElementById("dino-result");
+          res.classList.remove("hidden", "bad");
+          res.classList.add(isNew ? "ok" : "bad");
+          res.textContent = (isNew ? "🏆 New Best! " : "Bonk! ") + "Score: " + dinoScore + " (Best: " + prevBest + ")";
+          document.getElementById("dino-again-btn").classList.remove("hidden");
+          return;
+        }
+
+        dinoFrame = requestAnimationFrame(step);
+      }
+      dinoFrame = requestAnimationFrame(step);
+    }
+
+    document.getElementById("play-dino-btn").addEventListener("click", startDinoGame);
+    document.getElementById("dino-again-btn").addEventListener("click", startDinoGame);
+    document.getElementById("dino-stage").addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      triggerDinoJump();
+    });
+    document.getElementById("dino-to-arcade").addEventListener("click", function () {
+      stopDinoGame();
+      refreshArcadeUI();
+      showScreen("arcade-screen");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.code === "Space" && !document.getElementById("dino-screen").classList.contains("hidden")) {
+        e.preventDefault();
+        triggerDinoJump();
+      }
+    });
+
+    setCoins(getCoins());
+      var best = 0;
+      try { best = Number(localStorage.getItem(STAR_BEST_KEY) || "0") || 0; } catch (e) {}
+      var bEl = document.getElementById("arcade-star-best");
+      if (bEl) bEl.textContent = String(best);
+      var dBest = 0;
+      try { dBest = Number(localStorage.getItem(DINO_BEST_KEY) || "0") || 0; } catch (e) {}
+      var dEl = document.getElementById("arcade-dino-best");
+      if (dEl) dEl.textContent = String(dBest);
+      var st = document.getElementById("arcade-status");
+      if (st) st.textContent = "";
+    }
+
+    document.getElementById("go-arcade-btn").addEventListener("click", function () {
+      refreshArcadeUI();
+      showScreen("arcade-screen");
+    });
+    document.getElementById("arcade-to-hub").addEventListener("click", function () { showScreen("hub-screen"); });
+
+    // ---- Mystery Chest (15 coins) ----
+    var CHEST_COST = 15;
+    function startChestGame() {
+      if (getCoins() < CHEST_COST) {
+        document.getElementById("arcade-status").textContent = "Need 15 coins! Play TimesDash or SpellDash to earn more.";
+        return;
+      }
+      addCoins(-CHEST_COST);
+      var res = document.getElementById("chest-result");
+      var again = document.getElementById("chest-again-btn");
+      res.classList.add("hidden");
+      again.classList.add("hidden");
+      var btns = document.querySelectorAll("#chest-grid .chest-btn");
+      btns.forEach(function (b) { b.textContent = "🎁"; b.disabled = false; });
+      showScreen("chest-screen");
+    }
+
+    document.getElementById("play-chest-btn").addEventListener("click", startChestGame);
+    document.getElementById("chest-again-btn").addEventListener("click", startChestGame);
+    document.getElementById("chest-to-arcade").addEventListener("click", function () {
+      refreshArcadeUI();
+      showScreen("arcade-screen");
+    });
+
+    document.querySelectorAll("#chest-grid .chest-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var btns = document.querySelectorAll("#chest-grid .chest-btn");
+        btns.forEach(function (b) { b.disabled = true; });
+        var rewards = [
+          { icon: "🪙", text: "Jackpot! +25 gold coins!", coins: 25, ok: true },
+          { icon: "✨", text: "Lucky! +10 gold coins back!", coins: 10, ok: true },
+          { icon: "⭐", text: "Bonus! +15 gold coins back!", coins: 15, ok: true },
+          { icon: "💨", text: "Empty chest this time — try again!", coins: 0, ok: false }
+        ];
+        var pick = rewards[Math.floor(Math.random() * rewards.length)];
+        btn.textContent = pick.icon;
+        if (pick.coins > 0) addCoins(pick.coins);
+        var res = document.getElementById("chest-result");
+        res.classList.remove("hidden", "ok", "bad");
+        res.classList.add(pick.ok ? "ok" : "bad");
+        res.textContent = pick.text;
+        document.getElementById("chest-again-btn").classList.remove("hidden");
+      });
+    });
+
+    // ---- Catch the Stars (20 coins) ----
+    var STARS_COST = 20;
+    var DINO_COST = 25;
+    var starScore = 0, starTime = 20, starTimer = null, starPopTimer = null, starActiveIdx = -1, starActiveType = "";
+
+    function clearStarCells() {
+      document.querySelectorAll("#star-grid .star-cell").forEach(function (c) {
+        c.textContent = "";
+        c.classList.remove("active-star", "active-cloud");
+      });
+      starActiveIdx = -1;
+      starActiveType = "";
+    }
+
+    function popStar() {
+      clearStarCells();
+      var cells = document.querySelectorAll("#star-grid .star-cell");
+      var idx = Math.floor(Math.random() * cells.length);
+      var isCloud = Math.random() < 0.25;
+      starActiveIdx = idx;
+      starActiveType = isCloud ? "cloud" : "star";
+      cells[idx].textContent = isCloud ? "☁️" : "🦊";
+      cells[idx].classList.add(isCloud ? "active-cloud" : "active-star");
+    }
+
+    function stopStarsGame() {
+      clearInterval(starTimer);
+      clearInterval(starPopTimer);
+      clearStarCells();
+    }
+
+    function startStarsGame() {
+      if (getCoins() < STARS_COST) {
+        document.getElementById("arcade-status").textContent = "Need 20 coins! Play TimesDash or SpellDash to earn more.";
+        return;
+      }
+      addCoins(-STARS_COST);
+      stopStarsGame();
+      starScore = 0;
+      starTime = 20;
+      document.getElementById("stars-score-text").textContent = "Score: 0";
+      document.getElementById("stars-timer-text").textContent = "20s";
+      document.getElementById("stars-result").classList.add("hidden");
+      document.getElementById("stars-again-btn").classList.add("hidden");
+      showScreen("stars-screen");
+
+      popStar();
+      starPopTimer = setInterval(popStar, 750);
+      starTimer = setInterval(function () {
+        starTime--;
+        document.getElementById("stars-timer-text").textContent = starTime + "s";
+        if (starTime <= 0) {
+          stopStarsGame();
+          var best = 0;
+          try { best = Number(localStorage.getItem(STAR_BEST_KEY) || "0") || 0; } catch (e) {}
+          var isNew = starScore > best;
+          if (isNew) {
+            best = starScore;
+            try { localStorage.setItem(STAR_BEST_KEY, String(best)); } catch (e) {}
+          }
+          var res = document.getElementById("stars-result");
+          res.classList.remove("hidden", "bad");
+          res.classList.add("ok");
+          res.textContent = (isNew ? "🏆 New Best! " : "Game Over! ") + "Score: " + starScore + " (Best: " + best + ")";
+          document.getElementById("stars-again-btn").classList.remove("hidden");
+        }
+      }, 1000);
+    }
+
+    document.getElementById("play-stars-btn").addEventListener("click", startStarsGame);
+    document.getElementById("stars-again-btn").addEventListener("click", startStarsGame);
+    document.getElementById("stars-to-arcade").addEventListener("click", function () {
+      stopStarsGame();
+      refreshArcadeUI();
+      showScreen("arcade-screen");
+    });
+
+    document.querySelectorAll("#star-grid .star-cell").forEach(function (cell) {
+      cell.addEventListener("click", function () {
+        if (starTime <= 0) return;
+        var idx = Number(cell.getAttribute("data-cell"));
+        if (idx === starActiveIdx) {
+          if (starActiveType === "star") {
+            starScore++;
+          } else {
+            starScore = Math.max(0, starScore - 1);
+          }
+          document.getElementById("stars-score-text").textContent = "Score: " + starScore;
+          popStar();
+        }
+      });
+    });
+
+    setCoins(getCoins());
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
