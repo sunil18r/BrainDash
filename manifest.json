@@ -1,25 +1,82 @@
 {
+  "id": "/BrainDash/",
   "name": "BrainDash",
   "short_name": "BrainDash",
-  "description": "TimesDash (Math) and SpellDash (Magic Spelling) practice hub.",
+  "description": "TimesDash (Math), SpellDash (Magic Spelling), and Fox Arcade practice hub.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#1d8ce0",
   "theme_color": "#1d8ce0",
+  "categories": ["education", "games", "kids"],
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/hub-mobile.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "BrainDash Hub — Choose TimesDash, SpellDash, or Fox Arcade"
+    },
+    {
+      "src": "screenshots/timesdash-mobile.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "TimesDash — TableDash and Math Problems"
+    },
+    {
+      "src": "screenshots/spelldash-mobile.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "SpellDash — Magic Spelling practice with no timer"
+    },
+    {
+      "src": "screenshots/arcade-mobile.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Fox Arcade — Spend gold coins on mini-games"
+    },
+    {
+      "src": "screenshots/hub-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "BrainDash Hub on wide screens"
     }
   ]
 }
