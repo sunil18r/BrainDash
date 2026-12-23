@@ -273,6 +273,35 @@
       border-color: #64748b;
     }
 
+    
+    .update-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1.5px solid #93c5fd;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+    .update-btn {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 0 #1d4ed8;
+    }
+    .update-btn:active { transform: translateY(1px); }
+
     .badge {
       display: inline-block;
       font-size: 11px;
@@ -634,6 +663,10 @@
         </div>
         <h1>BrainDash</h1>
         <p>Pick a mode and start your streak!</p>
+      </div>
+      <div id="update-banner" class="update-banner hidden">
+        <span>✨ New version ready!</span>
+        <button type="button" id="update-reload-btn" class="update-btn">Refresh</button>
       </div>
       <div id="hub-nudge" class="nudge-banner hidden"><span id="hub-nudge-icon" class="nudge-icon">🦊</span><span id="hub-nudge-text"></span></div>
       <div class="hub-grid">
@@ -1983,8 +2016,35 @@
     setCoins(getCoins());
 
     if ("serviceWorker" in navigator) {
+      var pendingReload = false;
+      function showUpdateBanner() {
+        var b = document.getElementById("update-banner");
+        if (b) b.classList.remove("hidden");
+      }
+      var reloadBtn = document.getElementById("update-reload-btn");
+      if (reloadBtn) {
+        reloadBtn.addEventListener("click", function () {
+          window.location.reload();
+        });
+      }
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (pendingReload) return;
+        pendingReload = true;
+        showUpdateBanner();
+      });
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("sw.js").catch(function () {});
+        navigator.serviceWorker.register("sw.js").then(function (reg) {
+          if (reg.waiting) showUpdateBanner();
+          reg.addEventListener("updatefound", function () {
+            var newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener("statechange", function () {
+              if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+                showUpdateBanner();
+              }
+            });
+          });
+        }).catch(function () {});
       });
     }
   </script>
