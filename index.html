@@ -1177,7 +1177,11 @@
         document.getElementById(allSections[i]).classList.add("hidden");
       }
       document.getElementById(id).classList.remove("hidden");
-      if (id === "hub-screen") { if (typeof updateHubNudge === "function") updateHubNudge(); if (typeof setCoins === "function") setCoins(getCoins()); }
+      if (id === "hub-screen") {
+        if (typeof applyPendingUpdate === "function" && applyPendingUpdate()) return;
+        if (typeof updateHubNudge === "function") updateHubNudge();
+        if (typeof setCoins === "function") setCoins(getCoins());
+      }
     }
 
     function formatReportTimestamp(d) {
@@ -2347,31 +2351,101 @@
 
     setCoins(getCoins());
 
+    var applyPendingUpdate = null;
+
     if ("serviceWorker" in navigator) {
-      var pendingReload = false;
+      var hadController = !!navigator.serviceWorker.controller;
+      var updateReady = false;
+      var isReloading = false;
+      var swRegistration = null;
+      var lastUpdateCheck = 0;
+
+      function isOnHubScreen() {
+        var hub = document.getElementById("hub-screen");
+        return !!(hub && !hub.classList.contains("hidden"));
+      }
+
       function showUpdateBanner() {
         var b = document.getElementById("update-banner");
         if (b) b.classList.remove("hidden");
       }
+
+      function triggerReload() {
+        if (isReloading) return false;
+        isReloading = true;
+        window.location.reload();
+        return true;
+      }
+
+      applyPendingUpdate = function () {
+        if (!updateReady || isReloading) return false;
+        return triggerReload();
+      };
+
+      function handleUpdateActivated() {
+        updateReady = true;
+        if (isOnHubScreen()) {
+          triggerReload();
+        } else {
+          showUpdateBanner();
+        }
+      }
+
+      function checkForSwUpdate(force) {
+        if (!swRegistration || navigator.onLine === false) return;
+        var now = Date.now();
+        if (!force && now - lastUpdateCheck < 180000) return;
+        lastUpdateCheck = now;
+        swRegistration.update().catch(function () {});
+      }
+
       var reloadBtn = document.getElementById("update-reload-btn");
       if (reloadBtn) {
         reloadBtn.addEventListener("click", function () {
-          window.location.reload();
+          if (swRegistration && swRegistration.waiting) {
+            swRegistration.waiting.postMessage({ type: "SKIP_WAITING" });
+            setTimeout(triggerReload, 600);
+          } else {
+            triggerReload();
+          }
         });
       }
+
       navigator.serviceWorker.addEventListener("controllerchange", function () {
-        if (pendingReload) return;
-        pendingReload = true;
-        showUpdateBanner();
+        if (!hadController) {
+          hadController = true;
+          return;
+        }
+        handleUpdateActivated();
       });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") {
+          if (updateReady && isOnHubScreen()) {
+            triggerReload();
+            return;
+          }
+          checkForSwUpdate(false);
+        }
+      });
+
+      window.addEventListener("online", function () {
+        checkForSwUpdate(false);
+      });
+
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("sw.js").then(function (reg) {
-          if (reg.waiting) showUpdateBanner();
+        navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
+          swRegistration = reg;
+          lastUpdateCheck = Date.now();
+          if (reg.waiting) {
+            reg.waiting.postMessage({ type: "SKIP_WAITING" });
+            if (!isOnHubScreen()) showUpdateBanner();
+          }
           reg.addEventListener("updatefound", function () {
             var newWorker = reg.installing;
             if (!newWorker) return;
             newWorker.addEventListener("statechange", function () {
-              if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+              if (newWorker.state === "installed" && navigator.serviceWorker.controller && !isOnHubScreen()) {
                 showUpdateBanner();
               }
             });
