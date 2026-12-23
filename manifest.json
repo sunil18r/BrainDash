@@ -2,7 +2,7 @@
   "id": "/BrainDash/",
   "name": "BrainGeek",
   "short_name": "BrainGeek",
-  "description": "TimesDash (Math), SpellDash (Magic Spelling), and Fox Arcade practice hub.",
+  "description": "MathGeek (Times Sprint & Math Mix), SpellWiz (Magic Spelling), and Fox Arcade practice hub.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -48,21 +48,21 @@
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "BrainGeek Hub — Choose TimesDash, SpellDash, or Fox Arcade"
+      "label": "BrainGeek Hub — Choose MathGeek, SpellWiz, or Fox Arcade"
     },
     {
       "src": "screenshots/timesdash-mobile.png",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "TimesDash — TableDash and Math Problems"
+      "label": "MathGeek — Times Sprint and Math Mix"
     },
     {
       "src": "screenshots/spelldash-mobile.png",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "SpellDash — Magic Spelling practice with no timer"
+      "label": "SpellWiz — Magic Spelling practice with no timer"
     },
     {
       "src": "screenshots/arcade-mobile.png",
