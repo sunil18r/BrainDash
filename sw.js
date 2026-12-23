@@ -1,8 +1,9 @@
-const CACHE_NAME = "braindash-v15";
+const CACHE_NAME = "braindash-v17";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./privacy.html",
   "./icon-192.png",
   "./icon-512.png",
   "./fox-hero.png"

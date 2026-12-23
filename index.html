@@ -126,7 +126,7 @@
       color: rgba(255, 255, 255, 0.92);
     }
 
-        .nudge-banner {
+    .nudge-banner {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -147,7 +147,6 @@
     }
     .nudge-icon { font-size: 20px; flex-shrink: 0; }
 
-    
     /* Coins & Arcade */
     .coin-pill {
       position: absolute;
@@ -232,7 +231,6 @@
       border-color: #eab308;
       transform: scale(1.04);
     }
-    
     .dino-stage {
       position: relative;
       width: 100%;
@@ -267,13 +265,11 @@
       font-size: 32px;
       line-height: 1;
     }
-
     .star-cell.active-cloud {
       background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
       border-color: #64748b;
     }
 
-    
     .update-banner {
       display: flex;
       align-items: center;
@@ -592,29 +588,72 @@
     .spell-feedback.ok { background: #dcfce7; color: #166534; border: 1.5px solid #86efac; }
     .spell-feedback.bad { background: #fee2e2; color: #991b1b; border: 1.5px solid #fca5a5; }
 
-    /* Shared results & history */
+    /* Shared results & report card (matching screenshot layout) */
+    .report-card-wrap {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .report-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .report-top-row .badge {
+      margin-bottom: 0;
+      border-radius: 6px;
+      background: #eef2ff;
+      color: #2563eb;
+    }
+    .report-top-row .badge.badge-spell {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+    .report-date {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .report-title {
+      margin: 0 0 4px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .report-subtitle {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: #64748b;
+    }
     .score-hero {
       text-align: center;
-      padding: 18px;
-      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
-      border-radius: 18px;
-      border: 1.5px solid #dbeafe;
-      margin: 14px 0 16px;
+      padding: 18px 14px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      margin: 0 0 18px;
     }
     .score-hero.spell {
-      background: linear-gradient(135deg, #f8fafc 0%, #f5f3ff 100%);
-      border-color: #ddd6fe;
+      background: #faf5ff;
+      border-color: #e9d5ff;
     }
-    .score-percent { font-size: 50px; font-weight: 900; color: #2563eb; line-height: 1.05; }
+    .score-percent { font-size: 46px; font-weight: 800; color: #2563eb; line-height: 1.05; }
     .score-percent.spell { color: #7c3aed; }
-    .score-caption { font-size: 13px; font-weight: 600; color: #64748b; margin-top: 6px; }
-    .stats-list { list-style: none; padding: 0; margin: 0 0 16px; }
-    .stats-list li { display: flex; justify-content: space-between; padding: 11px 4px; border-bottom: 1px solid #e2e8f0; font-size: 15px; }
+    .score-caption { font-size: 13px; font-weight: 500; color: #475569; margin-top: 6px; }
+    .stats-list { list-style: none; padding: 0; margin: 0 0 18px; }
+    .stats-list li { display: flex; justify-content: space-between; padding: 10px 4px; border-bottom: 1px solid #e2e8f0; font-size: 15px; }
     .stats-list li:last-child { border-bottom: none; }
-    .missed-box { margin: 0 0 16px; padding: 12px 14px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; font-size: 13px; max-height: 165px; overflow-y: auto; }
-    .missed-title { font-weight: 800; margin-bottom: 6px; color: var(--ink); }
-    .missed-item { padding: 5px 0; color: #dc2626; border-bottom: 1px solid #e2e8f0; }
-    .missed-item:last-child { border-bottom: none; }
+    .missed-box { margin: 0; padding: 0; background: transparent; border: none; border-radius: 0; font-size: 14px; max-height: 180px; overflow-y: auto; }
+    .missed-title { font-weight: 800; margin-bottom: 6px; color: #0f172a; font-size: 15px; }
+    .missed-list { margin: 0; padding-left: 18px; color: #dc2626; line-height: 1.6; }
+    .missed-item { padding: 2px 0; color: #dc2626; }
     .history-card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
     .history-card-title { font-size: 12px; font-weight: 800; color: #334155; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
     .mistake-chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -624,34 +663,29 @@
     .history-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
     .history-row:last-child { border-bottom: none; }
     .status-note { text-align: center; font-size: 12px; font-weight: 600; color: #64748b; margin-top: 8px; min-height: 16px; }
+
+    .points-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+    .points-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 14px;
+    }
   </style>
 </head>
 <body>
-
-  <!-- Hidden Netlify Forms -->
-  <form name="timesdash-results" netlify netlify-honeypot="bot-field" hidden>
-    <input type="text" name="timestamp" />
-    <input type="text" name="buddy" />
-    <input type="text" name="timer_seconds" />
-    <input type="text" name="ended_early" />
-    <input type="text" name="overall_percent" />
-    <input type="text" name="accuracy_percent" />
-    <input type="text" name="attempted" />
-    <input type="text" name="correct" />
-    <input type="text" name="wrong" />
-    <input type="text" name="timed_out" />
-    <input type="text" name="missed_facts" />
-  </form>
-  <form name="braindash-spelling" netlify netlify-honeypot="bot-field" hidden>
-    <input type="text" name="timestamp" />
-    <input type="text" name="difficulty" />
-    <input type="text" name="length_filter" />
-    <input type="text" name="accuracy_percent" />
-    <input type="text" name="attempted" />
-    <input type="text" name="correct" />
-    <input type="text" name="wrong" />
-    <input type="text" name="missed_words" />
-  </form>
 
   <main class="container">
     <!-- HUB SCREEN -->
@@ -674,7 +708,8 @@
           <span class="hub-icon-badge">🦊</span>
           <div>
             <div class="hub-title">TimesDash</div>
-            <div class="hub-desc">Tables 2–12 (×2 to ×12) · Timed challenge</div>
+            <div class="hub-desc">TableDash (2–12) &amp; Math Problems (+ − × ÷)</div>
+            <span class="points-note">🪙 1–5 pts/correct</span>
           </div>
           <span class="hub-arrow">›</span>
         </button>
@@ -683,6 +718,7 @@
           <div>
             <div class="hub-title">SpellDash</div>
             <div class="hub-desc">4–6 letters · Beginner / Medium / Expert · No timer</div>
+            <span class="points-note">🪙 2 / 5 / 10 pts/correct</span>
           </div>
           <span class="hub-arrow">›</span>
         </button>
@@ -691,6 +727,35 @@
           <div>
             <div class="hub-title">Fox Arcade</div>
             <div class="hub-desc">Spend your gold coins on mini-games!</div>
+            <span class="points-note">🎮 15–25 coins/play</span>
+          </div>
+          <span class="hub-arrow">›</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- TIMESDASH PARENT HUB SCREEN -->
+    <section id="math-hub-screen" class="hidden">
+      <button type="button" class="top-link" id="math-hub-to-hub">← Back to BrainDash</button>
+      <span class="badge">TimesDash</span>
+      <h1>Choose a Math Mode</h1>
+      <p class="subtitle">Pick multiplication tables or mixed math problems to start earning coins.</p>
+      <div class="hub-grid">
+        <button type="button" id="go-table-dash-btn" class="hub-card">
+          <span class="hub-icon-badge">✖️</span>
+          <div>
+            <div class="hub-title">TableDash</div>
+            <div class="hub-desc">Tables 2 through 12 (×2 to ×12) · Timed</div>
+            <span class="points-note">🪙 1 pt/correct · +25 finish bonus</span>
+          </div>
+          <span class="hub-arrow">›</span>
+        </button>
+        <button type="button" id="go-problems-dash-btn" class="hub-card">
+          <span class="hub-icon-badge">🧮</span>
+          <div>
+            <div class="hub-title">Math Problems</div>
+            <div class="hub-desc">Add, Subtract, Multiply &amp; Divide (+ − × ÷)</div>
+            <span class="points-note">🪙 Easy: 1 · Medium: 2 · Expert: 5 pts</span>
           </div>
           <span class="hub-arrow">›</span>
         </button>
@@ -699,10 +764,14 @@
 
     <!-- MATH START SCREEN -->
     <section id="math-start-screen" class="hidden">
-      <button type="button" class="top-link" id="math-to-hub">← Back to BrainDash</button>
-      <span class="badge">Math Practice</span>
-      <h1>TimesDash</h1>
+      <button type="button" class="top-link" id="math-to-hub">← Back to TimesDash</button>
+      <span class="badge">TimesDash · TableDash</span>
+      <h1>TableDash</h1>
       <p id="math-setup-summary" class="subtitle">Tables 2 through 12 (×2 to ×12) · 121 questions · 5s per question</p>
+      <div class="points-bar">
+        <span class="points-note">🪙 1 pt per correct answer</span>
+        <span class="points-note">🏁 +25 bonus for finishing all 121</span>
+      </div>
       <div class="setup-group">
         <span class="setup-label">Seconds per question</span>
         <div class="pill-grid" id="timer-options">
@@ -749,22 +818,28 @@
 
     <!-- MATH RESULTS SCREEN -->
     <section id="math-results-screen" class="hidden">
-      <span id="math-res-badge" class="badge">Quiz Complete</span>
-      <h1 id="math-res-title">Your results</h1>
-      <div class="score-hero">
-        <div id="math-res-pct" class="score-percent">0%</div>
-        <div id="math-res-cap" class="score-caption">Overall score out of 121 total questions</div>
-      </div>
-      <ul class="stats-list">
-        <li><span>Questions attempted</span><strong id="m-attempted">0</strong></li>
-        <li><span>Correct</span><strong id="m-correct" style="color:#16a34a;">0</strong></li>
-        <li><span>Wrong (answered)</span><strong id="m-wrong" style="color:#dc2626;">0</strong></li>
-        <li><span>Unanswered (time ran out)</span><strong id="m-timeout">0</strong></li>
-        <li><span>Accuracy (of attempted)</span><strong id="m-accuracy">0%</strong></li>
-      </ul>
-      <div id="math-missed-box" class="missed-box hidden">
-        <div class="missed-title">Questions to practice:</div>
-        <div id="math-missed-list"></div>
+      <div class="report-card-wrap">
+        <div class="report-top-row">
+          <span id="math-res-badge" class="badge">QUIZ COMPLETE</span>
+          <span id="math-res-date" class="report-date"></span>
+        </div>
+        <h1 id="math-res-title" class="report-title">🦊 TimesDash Report</h1>
+        <p id="math-res-subtitle" class="report-subtitle">Tables 2 through 12 (×2 to ×12) · 5s per question · Buddy: Cat</p>
+        <div class="score-hero">
+          <div id="math-res-pct" class="score-percent">0%</div>
+          <div id="math-res-cap" class="score-caption">0 correct out of 121 total questions</div>
+        </div>
+        <ul class="stats-list">
+          <li><span>Questions attempted</span><strong id="m-attempted">0</strong></li>
+          <li><span>Correct</span><strong id="m-correct" style="color:#16a34a;">0</strong></li>
+          <li><span>Wrong (answered)</span><strong id="m-wrong" style="color:#dc2626;">0</strong></li>
+          <li><span>Unanswered (time ran out)</span><strong id="m-timeout">0</strong></li>
+          <li><span>Accuracy (of attempted)</span><strong id="m-accuracy">0%</strong></li>
+        </ul>
+        <div id="math-missed-box" class="missed-box hidden">
+          <div class="missed-title">Questions to practice:</div>
+          <ul id="math-missed-list" class="missed-list"></ul>
+        </div>
       </div>
       <div class="result-actions">
         <button type="button" id="math-share-btn" class="btn btn-share">Share snapshot image</button>
@@ -793,12 +868,98 @@
       </div>
     </section>
 
+
+    <!-- MATH PROBLEMS START SCREEN -->
+    <section id="prob-start-screen" class="hidden">
+      <button type="button" class="top-link" id="prob-to-math-hub">← Back to TimesDash</button>
+      <span class="badge">TimesDash · Problems</span>
+      <h1>Math Problems</h1>
+      <p class="subtitle">Practice addition, subtraction, multiplication, and division (+ − × ÷).</p>
+      <div class="points-bar">
+        <span class="points-note">Easy: 1 pt</span>
+        <span class="points-note">Medium: 2 pts</span>
+        <span class="points-note">Expert: 5 pts</span>
+      </div>
+      <div class="setup-group">
+        <span class="setup-label">Operation</span>
+        <div class="pill-grid" id="prob-op-options">
+          <button type="button" class="pill-btn active" data-op="all">All</button>
+          <button type="button" class="pill-btn" data-op="+">+</button>
+          <button type="button" class="pill-btn" data-op="-">−</button>
+          <button type="button" class="pill-btn" data-op="*">×</button>
+        </div>
+        <div class="pill-grid" id="prob-op-options-2" style="margin-top:8px;">
+          <button type="button" class="pill-btn" data-op="/">÷</button>
+        </div>
+      </div>
+      <div class="setup-group">
+        <span class="setup-label">Difficulty (points per correct answer)</span>
+        <div class="pill-grid-3" id="prob-diff-options">
+          <button type="button" class="pill-btn active" data-diff="Easy" data-pts="1">Easy (1 pt)</button>
+          <button type="button" class="pill-btn" data-diff="Medium" data-pts="2">Medium (2 pts)</button>
+          <button type="button" class="pill-btn" data-diff="Expert" data-pts="5">Expert (5 pts)</button>
+        </div>
+      </div>
+      <div class="start-actions">
+        <button type="button" id="prob-start-btn" class="btn btn-primary">Start Problems</button>
+      </div>
+    </section>
+
+    <!-- MATH PROBLEMS QUIZ SCREEN -->
+    <section id="prob-quiz-screen" class="hidden">
+      <div class="quiz-meta">
+        <span id="prob-counter">Attempted: 0</span>
+        <span id="prob-tag" class="timer-pill">Easy · 1 pt/Q</span>
+      </div>
+      <div id="prob-question" class="question-box">12 + 7 = ?</div>
+      <div id="prob-options" class="options-grid"></div>
+      <div class="quiz-controls">
+        <button type="button" id="prob-restart-btn" class="btn btn-secondary">Restart</button>
+        <button type="button" id="prob-end-btn" class="btn btn-danger">End &amp; Report</button>
+      </div>
+    </section>
+
+    <!-- MATH PROBLEMS RESULTS SCREEN -->
+    <section id="prob-results-screen" class="hidden">
+      <div class="report-card-wrap">
+        <div class="report-top-row">
+          <span class="badge">QUIZ COMPLETE</span>
+          <span id="prob-res-date" class="report-date"></span>
+        </div>
+        <h1 class="report-title">🧮 Math Problems Report</h1>
+        <p id="prob-res-subtitle" class="report-subtitle">Easy · All operations · 1 pt per correct answer</p>
+        <div class="score-hero">
+          <div id="prob-res-pct" class="score-percent">0%</div>
+          <div id="prob-res-cap" class="score-caption">0 correct out of 0 attempted</div>
+        </div>
+        <ul class="stats-list">
+          <li><span>Questions attempted</span><strong id="p-attempted">0</strong></li>
+          <li><span>Correct</span><strong id="p-correct" style="color:#16a34a;">0</strong></li>
+          <li><span>Wrong</span><strong id="p-wrong" style="color:#dc2626;">0</strong></li>
+          <li><span>Coins earned</span><strong id="p-coins" style="color:#d97706;">+0 🪙</strong></li>
+        </ul>
+        <div id="prob-missed-box" class="missed-box hidden">
+          <div class="missed-title">Questions to practice:</div>
+          <ul id="prob-missed-list" class="missed-list"></ul>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button type="button" id="prob-again-btn" class="btn btn-primary">Try again</button>
+        <button type="button" id="prob-res-math-hub-btn" class="btn btn-secondary">Back to TimesDash</button>
+      </div>
+    </section>
+
     <!-- SPELLING START SCREEN -->
     <section id="spell-start-screen" class="hidden">
       <button type="button" class="top-link" id="spell-to-hub">← Back to BrainDash</button>
       <span class="badge badge-spell">Magic Spelling · No Timer</span>
       <h1>SpellDash</h1>
       <p class="subtitle">Grades 5–8 words. Tap the wand as many times as you like, read the definition, and cast the spelling.</p>
+      <div class="points-bar">
+        <span class="points-note">Beginner: 2 pts</span>
+        <span class="points-note">Medium: 5 pts</span>
+        <span class="points-note">Expert: 10 pts</span>
+      </div>
       <div class="setup-group">
         <span class="setup-label">Word length</span>
         <div class="pill-grid" id="spell-len-options">
@@ -850,21 +1011,27 @@
 
     <!-- SPELLING RESULTS SCREEN -->
     <section id="spell-results-screen" class="hidden">
-      <span class="badge badge-spell">Mischief Managed</span>
-      <h1>Your SpellDash Results</h1>
-      <div class="score-hero spell">
-        <div id="spell-res-pct" class="score-percent spell">0%</div>
-        <div id="spell-res-cap" class="score-caption">0 correct out of 0 attempted</div>
-      </div>
-      <ul class="stats-list">
-        <li><span>Words attempted</span><strong id="s-attempted">0</strong></li>
-        <li><span>Correct</span><strong id="s-correct" style="color:#16a34a;">0</strong></li>
-        <li><span>Wrong</span><strong id="s-wrong" style="color:#dc2626;">0</strong></li>
-        <li><span>Difficulty / Length</span><strong id="s-meta">Beginner · Any</strong></li>
-      </ul>
-      <div id="spell-missed-box" class="missed-box hidden">
-        <div class="missed-title">Words to practice:</div>
-        <div id="spell-missed-list"></div>
+      <div class="report-card-wrap">
+        <div class="report-top-row">
+          <span class="badge badge-spell">MISCHIEF MANAGED</span>
+          <span id="spell-res-date" class="report-date"></span>
+        </div>
+        <h1 class="report-title">🪄 SpellDash Report</h1>
+        <p id="spell-res-subtitle" class="report-subtitle">Beginner · Any length · No timer</p>
+        <div class="score-hero spell">
+          <div id="spell-res-pct" class="score-percent spell">0%</div>
+          <div id="spell-res-cap" class="score-caption">0 correct out of 0 attempted</div>
+        </div>
+        <ul class="stats-list">
+          <li><span>Words attempted</span><strong id="s-attempted">0</strong></li>
+          <li><span>Correct</span><strong id="s-correct" style="color:#16a34a;">0</strong></li>
+          <li><span>Wrong</span><strong id="s-wrong" style="color:#dc2626;">0</strong></li>
+          <li><span>Difficulty / Length</span><strong id="s-meta">Beginner · Any</strong></li>
+        </ul>
+        <div id="spell-missed-box" class="missed-box hidden">
+          <div class="missed-title">Words to practice:</div>
+          <ul id="spell-missed-list" class="missed-list"></ul>
+        </div>
       </div>
       <div class="result-actions">
         <button type="button" id="spell-share-btn" class="btn btn-share">Share snapshot image</button>
@@ -976,7 +1143,6 @@
       </div>
     </section>
 
-
     <!-- DINO DASH SCREEN -->
     <section id="dino-screen" class="hidden">
       <button type="button" class="top-link" id="dino-to-arcade">← Back to Fox Arcade</button>
@@ -1000,8 +1166,9 @@
 
   <script>
     var allSections = [
-      "hub-screen",
+      "hub-screen", "math-hub-screen",
       "math-start-screen", "math-quiz-screen", "math-results-screen", "math-history-screen",
+      "prob-start-screen", "prob-quiz-screen", "prob-results-screen",
       "spell-start-screen", "spell-quiz-screen", "spell-results-screen", "spell-history-screen",
       "arcade-screen", "chest-screen", "stars-screen", "dino-screen"
     ];
@@ -1013,9 +1180,19 @@
       if (id === "hub-screen") { if (typeof updateHubNudge === "function") updateHubNudge(); if (typeof setCoins === "function") setCoins(getCoins()); }
     }
 
-    document.getElementById("go-math-btn").addEventListener("click", function () { showScreen("math-start-screen"); });
+    function formatReportTimestamp(d) {
+      return d.toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric" }) +
+        " " + d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
+    }
+
+    document.getElementById("go-math-btn").addEventListener("click", function () { showScreen("math-hub-screen"); });
+    document.getElementById("math-hub-to-hub").addEventListener("click", function () { showScreen("hub-screen"); });
+    document.getElementById("go-table-dash-btn").addEventListener("click", function () { showScreen("math-start-screen"); });
+    document.getElementById("go-problems-dash-btn").addEventListener("click", function () { showScreen("prob-start-screen"); });
+    document.getElementById("prob-to-math-hub").addEventListener("click", function () { showScreen("math-hub-screen"); });
+    document.getElementById("prob-res-math-hub-btn").addEventListener("click", function () { showScreen("math-hub-screen"); });
     document.getElementById("go-spell-btn").addEventListener("click", function () { showScreen("spell-start-screen"); });
-    document.getElementById("math-to-hub").addEventListener("click", function () { showScreen("hub-screen"); });
+    document.getElementById("math-to-hub").addEventListener("click", function () { showScreen("math-hub-screen"); });
     document.getElementById("spell-to-hub").addEventListener("click", function () { showScreen("hub-screen"); });
     document.getElementById("math-res-hub-btn").addEventListener("click", function () { showScreen("hub-screen"); });
     document.getElementById("spell-res-hub-btn").addEventListener("click", function () { showScreen("hub-screen"); });
@@ -1164,8 +1341,13 @@
       var att = mCorrect + mWrong;
       var acc = att > 0 ? Math.round((mCorrect / att) * 100) : 0;
       var ov = Math.round((mCorrect / mQuestions.length) * 100);
-      document.getElementById("math-res-badge").textContent = early ? "Quiz Ended Early" : "Quiz Complete";
-      document.getElementById("math-res-title").textContent = mEmoji + " Your results";
+      var now = new Date();
+      var ts = formatReportTimestamp(now);
+      document.getElementById("math-res-badge").textContent = early ? "QUIZ ENDED EARLY" : "QUIZ COMPLETE";
+      document.getElementById("math-res-date").textContent = ts;
+      document.getElementById("math-res-title").textContent = mEmoji + " TimesDash Report";
+      document.getElementById("math-res-subtitle").textContent =
+        "Tables 2 through 12 (×2 to ×12) · " + mSeconds + "s per question · Buddy: " + mName;
       document.getElementById("math-res-pct").textContent = ov + "%";
       document.getElementById("math-res-cap").textContent = mCorrect + " correct out of " + mQuestions.length + " total questions";
       document.getElementById("m-attempted").textContent = att;
@@ -1177,29 +1359,18 @@
       if (mMissed.length > 0) {
         mb.classList.remove("hidden"); ml.innerHTML = "";
         for (var i = 0; i < mMissed.length; i++) {
-          var d = document.createElement("div"); d.className = "missed-item"; d.textContent = mMissed[i]; ml.appendChild(d);
+          var li = document.createElement("li"); li.className = "missed-item"; li.textContent = mMissed[i]; ml.appendChild(li);
         }
       } else mb.classList.add("hidden");
       if (att + mTimeout > 0) {
-        var now = new Date();
         var run = {
-          dateLabel: now.toLocaleDateString() + " " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          dateLabel: ts,
           buddy: mName, buddyEmoji: mEmoji, seconds: mSeconds, endedEarly: early,
           overallPercent: ov, accuracyPercent: acc, attempted: att, correct: mCorrect, wrong: mWrong, timeout: mTimeout
         };
         saveJSON(MATH_KEY, run, mMissedKeys);
         markPlayedToday("math");
         if (!early) addCoins(25);
-        if (navigator.onLine) {
-          var p = new URLSearchParams();
-          p.append("form-name", "timesdash-results"); p.append("timestamp", run.dateLabel);
-          p.append("buddy", run.buddy); p.append("timer_seconds", String(run.seconds));
-          p.append("ended_early", early ? "Yes" : "No"); p.append("overall_percent", ov + "%");
-          p.append("accuracy_percent", acc + "%"); p.append("attempted", String(att));
-          p.append("correct", String(mCorrect)); p.append("wrong", String(mWrong));
-          p.append("timed_out", String(mTimeout)); p.append("missed_facts", mMissedKeys.join(", ") || "None");
-          fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: p.toString() }).catch(function(){});
-        }
       }
       showScreen("math-results-screen");
     }
@@ -1233,6 +1404,141 @@
     document.getElementById("math-hist-clear-btn").addEventListener("click", function () {
       if (confirm("Clear Math history on this device?")) { localStorage.removeItem(MATH_KEY); mRenderHistory(mHistReturn); }
     });
+
+    // ==================== MATH PROBLEMS (+ − × ÷) ====================
+    var pOp = "all", pDiff = "Easy", pPts = 1;
+    var pAttempted = 0, pCorrect = 0, pWrong = 0, pCoinsEarned = 0, pMissed = [], pCurrent = null, pLocked = false;
+
+    var popBtns = document.querySelectorAll("#prob-op-options .pill-btn, #prob-op-options-2 .pill-btn");
+    for (var i = 0; i < popBtns.length; i++) {
+      (function (b) {
+        b.addEventListener("click", function () {
+          for (var j = 0; j < popBtns.length; j++) popBtns[j].classList.remove("active");
+          b.classList.add("active");
+          pOp = b.getAttribute("data-op");
+        });
+      })(popBtns[i]);
+    }
+    var pdBtns = document.querySelectorAll("#prob-diff-options .pill-btn");
+    for (var i = 0; i < pdBtns.length; i++) {
+      (function (b) {
+        b.addEventListener("click", function () {
+          for (var j = 0; j < pdBtns.length; j++) pdBtns[j].classList.remove("active");
+          b.classList.add("active");
+          pDiff = b.getAttribute("data-diff");
+          pPts = Number(b.getAttribute("data-pts")) || 1;
+        });
+      })(pdBtns[i]);
+    }
+
+    function pGenQuestion() {
+      var ops = ["+", "-", "*", "/"];
+      var op = (pOp === "all") ? ops[Math.floor(Math.random() * ops.length)] : pOp;
+      var a, b, ans, sym;
+      var r = (pDiff === "Easy") ? [2, 12] : (pDiff === "Medium" ? [10, 40] : [25, 120]);
+      function rand(lo, hi) { return Math.floor(Math.random() * (hi - lo + 1)) + lo; }
+      if (op === "+") {
+        a = rand(r[0], r[1]); b = rand(r[0], r[1]); ans = a + b; sym = "+";
+      } else if (op === "-") {
+        a = rand(r[0], r[1]); b = rand(r[0], r[1]);
+        if (b > a) { var t = a; a = b; b = t; }
+        ans = a - b; sym = "−";
+      } else if (op === "*") {
+        var mr = (pDiff === "Easy") ? [2, 10] : (pDiff === "Medium" ? [4, 15] : [11, 25]);
+        a = rand(mr[0], mr[1]); b = rand(2, pDiff === "Easy" ? 10 : 12); ans = a * b; sym = "×";
+      } else {
+        var dr = (pDiff === "Easy") ? [2, 10] : (pDiff === "Medium" ? [3, 12] : [6, 15]);
+        b = rand(dr[0], dr[1]);
+        ans = rand(dr[0], dr[1]);
+        a = b * ans;
+        sym = "÷";
+      }
+      return { text: a + " " + sym + " " + b, ans: ans };
+    }
+
+    function pStart() {
+      pAttempted = 0; pCorrect = 0; pWrong = 0; pCoinsEarned = 0; pMissed = []; pLocked = false;
+      document.getElementById("prob-tag").textContent = pDiff + " · " + pPts + (pPts === 1 ? " pt/Q" : " pts/Q");
+      showScreen("prob-quiz-screen");
+      pRenderQ();
+    }
+
+    function pRenderQ() {
+      pLocked = false;
+      pCurrent = pGenQuestion();
+      document.getElementById("prob-counter").textContent = "Attempted: " + pAttempted;
+      document.getElementById("prob-question").textContent = pCurrent.text + " = ?";
+      var choices = [pCurrent.ans];
+      var offsets = [-10, -5, -2, -1, 1, 2, 5, 10, 3, -3];
+      while (choices.length < 4) {
+        var c = pCurrent.ans + offsets[Math.floor(Math.random() * offsets.length)];
+        if (c >= 0 && choices.indexOf(c) === -1) choices.push(c);
+        else if (choices.indexOf(pCurrent.ans + choices.length + 1) === -1) choices.push(pCurrent.ans + choices.length + 1);
+      }
+      for (var i = choices.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = choices[i]; choices[i] = choices[j]; choices[j] = tmp;
+      }
+      var box = document.getElementById("prob-options");
+      box.innerHTML = "";
+      for (var i = 0; i < choices.length; i++) {
+        (function (ch) {
+          var btn = document.createElement("button");
+          btn.type = "button"; btn.className = "option-btn"; btn.textContent = ch;
+          btn.addEventListener("click", function () { pAnswer(ch, btn); });
+          box.appendChild(btn);
+        })(choices[i]);
+      }
+    }
+
+    function pAnswer(sel, btn) {
+      if (pLocked) return; pLocked = true;
+      pAttempted++;
+      var btns = document.querySelectorAll("#prob-options .option-btn");
+      if (sel === pCurrent.ans) {
+        pCorrect++;
+        pCoinsEarned += pPts;
+        addCoins(pPts);
+        btn.classList.add("correct");
+      } else {
+        pWrong++;
+        pMissed.push(pCurrent.text + " = " + pCurrent.ans + " (answered " + sel + ")");
+        btn.classList.add("wrong");
+        for (var i = 0; i < btns.length; i++) {
+          if (Number(btns[i].textContent) === pCurrent.ans) btns[i].classList.add("correct");
+        }
+      }
+      setTimeout(pRenderQ, 380);
+    }
+
+    function pFinish() {
+      var acc = pAttempted > 0 ? Math.round((pCorrect / pAttempted) * 100) : 0;
+      var ts = formatReportTimestamp(new Date());
+      var opLabel = (pOp === "all") ? "All operations" : pOp;
+      document.getElementById("prob-res-date").textContent = ts;
+      document.getElementById("prob-res-subtitle").textContent =
+        pDiff + " · " + opLabel + " · " + pPts + (pPts === 1 ? " pt per correct answer" : " pts per correct answer");
+      document.getElementById("prob-res-pct").textContent = acc + "%";
+      document.getElementById("prob-res-cap").textContent = pCorrect + " correct out of " + pAttempted + " attempted";
+      document.getElementById("p-attempted").textContent = pAttempted;
+      document.getElementById("p-correct").textContent = pCorrect;
+      document.getElementById("p-wrong").textContent = pWrong;
+      document.getElementById("p-coins").textContent = "+" + pCoinsEarned + " 🪙";
+      var mb = document.getElementById("prob-missed-box"), ml = document.getElementById("prob-missed-list");
+      if (pMissed.length > 0) {
+        mb.classList.remove("hidden"); ml.innerHTML = "";
+        for (var i = 0; i < pMissed.length; i++) {
+          var li = document.createElement("li"); li.className = "missed-item"; li.textContent = pMissed[i]; ml.appendChild(li);
+        }
+      } else mb.classList.add("hidden");
+      if (pAttempted > 0) markPlayedToday("math");
+      showScreen("prob-results-screen");
+    }
+
+    document.getElementById("prob-start-btn").addEventListener("click", pStart);
+    document.getElementById("prob-restart-btn").addEventListener("click", pStart);
+    document.getElementById("prob-end-btn").addEventListener("click", pFinish);
+    document.getElementById("prob-again-btn").addEventListener("click", pStart);
 
     // ==================== SPELLING (SpellDash) ====================
     var SPELL_KEY = "braindash_spelling_v1";
@@ -1454,16 +1760,13 @@
       if (!list.length) {
         list = WORD_BANK.filter(function (x) { return (sLen === "all") || (x.w.length === Number(sLen)); });
       }
-      // First avoid words seen across all sessions
       var seen = loadSeenWords();
       var unseen = list.filter(function (x) { return seen.indexOf(x.w) === -1; });
-      // Also guarantee we do not repeat words already shown in the current session
       if (!unseen.length) {
         var notThisSession = list.filter(function (x) { return sSessionSeen.indexOf(x.w) === -1; });
         if (notThisSession.length) {
           unseen = notThisSession;
         } else {
-          // If the entire bucket was exhausted, reset only this bucket's seen list
           clearSeenWordsForFilter(list);
           sSessionSeen = [];
           unseen = list.slice();
@@ -1531,37 +1834,32 @@
 
     function sFinish() {
       var acc = sAttempted > 0 ? Math.round((sCorrect / sAttempted) * 100) : 0;
+      var now = new Date();
+      var ts = formatReportTimestamp(now);
+      var metaLabel = sDiff + " · " + (sLen === "all" ? "Any" : sLen + " letters");
+      document.getElementById("spell-res-date").textContent = ts;
+      document.getElementById("spell-res-subtitle").textContent = metaLabel + " · No timer";
       document.getElementById("spell-res-pct").textContent = acc + "%";
       document.getElementById("spell-res-cap").textContent = sCorrect + " correct out of " + sAttempted + " attempted";
       document.getElementById("s-attempted").textContent = sAttempted;
       document.getElementById("s-correct").textContent = sCorrect;
       document.getElementById("s-wrong").textContent = sWrong;
-      document.getElementById("s-meta").textContent = sDiff + " · " + (sLen === "all" ? "Any" : sLen + " letters");
+      document.getElementById("s-meta").textContent = metaLabel;
       var mb = document.getElementById("spell-missed-box"), ml = document.getElementById("spell-missed-list");
       if (sMissed.length > 0) {
         mb.classList.remove("hidden"); ml.innerHTML = "";
         sMissed.forEach(function (txt) {
-          var d = document.createElement("div"); d.className = "missed-item"; d.textContent = txt; ml.appendChild(d);
+          var li = document.createElement("li"); li.className = "missed-item"; li.textContent = txt; ml.appendChild(li);
         });
       } else mb.classList.add("hidden");
       if (sAttempted > 0) {
-        var now = new Date();
         var run = {
-          dateLabel: now.toLocaleDateString() + " " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          dateLabel: ts,
           difficulty: sDiff, lengthFilter: sLen, accuracyPercent: acc,
           attempted: sAttempted, correct: sCorrect, wrong: sWrong
         };
         saveJSON(SPELL_KEY, run, sMissedKeys);
         markPlayedToday("spell");
-        if (navigator.onLine) {
-          var p = new URLSearchParams();
-          p.append("form-name", "braindash-spelling"); p.append("timestamp", run.dateLabel);
-          p.append("difficulty", sDiff); p.append("length_filter", sLen);
-          p.append("accuracy_percent", acc + "%"); p.append("attempted", String(sAttempted));
-          p.append("correct", String(sCorrect)); p.append("wrong", String(sWrong));
-          p.append("missed_words", sMissedKeys.join(", ") || "None");
-          fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: p.toString() }).catch(function(){});
-        }
       }
       showScreen("spell-results-screen");
     }
@@ -1602,26 +1900,44 @@
       if (confirm("Clear Spelling history on this device?")) { localStorage.removeItem(SPELL_KEY); localStorage.removeItem(SEEN_KEY); sRenderHistory(sHistReturn); }
     });
 
-    function makeSnapshot(title, subtitle, pct, cap, rows, missed, color, statusId, filename) {
-      var w = 720, h = 480 + (missed.length ? 50 + Math.min(missed.length, 10) * 28 : 0);
+    function makeSnapshot(badgeText, title, subtitle, pct, cap, rows, missed, color, statusId, filename) {
+      var w = 720, h = 540 + (missed.length ? 48 + Math.min(missed.length, 10) * 28 : 0);
       var c = document.createElement("canvas"); c.width = w; c.height = h;
       var ctx = c.getContext("2d");
       ctx.fillStyle = "#f8fafc"; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = "#fff"; ctx.fillRect(24, 24, w - 48, h - 48);
-      ctx.fillStyle = "#0f172a"; ctx.font = "bold 30px sans-serif"; ctx.fillText(title, 52, 86);
-      ctx.fillStyle = "#64748b"; ctx.font = "17px sans-serif"; ctx.fillText(subtitle, 52, 118);
-      ctx.fillStyle = "#f8fafc"; ctx.fillRect(52, 140, w - 104, 110);
-      ctx.fillStyle = color; ctx.font = "bold 52px sans-serif"; ctx.textAlign = "center"; ctx.fillText(pct, w / 2, 200);
-      ctx.fillStyle = "#64748b"; ctx.font = "17px sans-serif"; ctx.fillText(cap, w / 2, 232);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(24, 24, w - 48, h - 48);
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2; ctx.strokeRect(24, 24, w - 48, h - 48);
+
+      // Top badge & timestamp
+      ctx.fillStyle = (color === "#7c3aed") ? "#ede9fe" : "#eef2ff";
+      ctx.fillRect(52, 50, 170, 30);
+      ctx.fillStyle = color; ctx.font = "bold 14px sans-serif"; ctx.fillText(badgeText, 64, 70);
+      ctx.fillStyle = "#64748b"; ctx.font = "15px sans-serif"; ctx.textAlign = "right";
+      ctx.fillText(formatReportTimestamp(new Date()), w - 52, 70);
       ctx.textAlign = "left";
-      var y = 292;
+
+      // Title & subtitle
+      ctx.fillStyle = "#0f172a"; ctx.font = "bold 30px sans-serif"; ctx.fillText(title, 52, 122);
+      ctx.fillStyle = "#64748b"; ctx.font = "17px sans-serif"; ctx.fillText(subtitle, 52, 152);
+
+      // Score box
+      ctx.fillStyle = "#f8fafc"; ctx.fillRect(52, 174, w - 104, 114);
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1.5; ctx.strokeRect(52, 174, w - 104, 114);
+      ctx.fillStyle = color; ctx.font = "bold 54px sans-serif"; ctx.textAlign = "center"; ctx.fillText(pct, w / 2, 234);
+      ctx.fillStyle = "#475569"; ctx.font = "17px sans-serif"; ctx.fillText(cap, w / 2, 266);
+      ctx.textAlign = "left";
+
+      // Stats rows
+      var y = 328;
       rows.forEach(function (r) {
         ctx.fillStyle = "#334155"; ctx.font = "19px sans-serif"; ctx.fillText(r[0], 56, y);
-        ctx.fillStyle = "#0f172a"; ctx.font = "bold 19px sans-serif"; ctx.textAlign = "right"; ctx.fillText(r[1], w - 56, y);
-        ctx.textAlign = "left"; y += 36;
+        ctx.fillStyle = r[2] || "#0f172a"; ctx.font = "bold 19px sans-serif"; ctx.textAlign = "right"; ctx.fillText(r[1], w - 56, y);
+        ctx.textAlign = "left";
+        ctx.strokeStyle = "#e2e8f0"; ctx.beginPath(); ctx.moveTo(52, y + 12); ctx.lineTo(w - 52, y + 12); ctx.stroke();
+        y += 38;
       });
       if (missed.length) {
-        y += 10; ctx.fillStyle = "#0f172a"; ctx.font = "bold 18px sans-serif"; ctx.fillText("To practice:", 56, y); y += 26;
+        y += 14; ctx.fillStyle = "#0f172a"; ctx.font = "bold 18px sans-serif"; ctx.fillText("Questions to practice:", 56, y); y += 26;
         ctx.fillStyle = "#dc2626"; ctx.font = "16px sans-serif";
         missed.slice(0, 10).forEach(function (m) { ctx.fillText("• " + m, 64, y); y += 26; });
       }
@@ -1640,20 +1956,41 @@
     document.getElementById("math-share-btn").addEventListener("click", function () {
       var att = mCorrect + mWrong, acc = att > 0 ? Math.round((mCorrect / att) * 100) : 0;
       var ov = Math.round((mCorrect / mQuestions.length) * 100);
-      makeSnapshot("TimesDash Report", "Tables 2–12 · " + mSeconds + "s timer", ov + "%",
-        mCorrect + " / " + mQuestions.length + " total",
-        [["Attempted", String(att)], ["Correct", String(mCorrect)], ["Wrong", String(mWrong)], ["Accuracy", acc + "%"]],
-        mMissed, "#2563eb", "math-status", "timesdash-report.png");
+      makeSnapshot(
+        mEndedEarly ? "QUIZ ENDED EARLY" : "QUIZ COMPLETE",
+        mEmoji + " TimesDash Report",
+        "Tables 2 through 12 (×2 to ×12) · " + mSeconds + "s per question · Buddy: " + mName,
+        ov + "%",
+        mCorrect + " correct out of " + mQuestions.length + " total questions",
+        [
+          ["Questions attempted", String(att), "#0f172a"],
+          ["Correct", String(mCorrect), "#16a34a"],
+          ["Wrong (answered)", String(mWrong), "#dc2626"],
+          ["Unanswered (time ran out)", String(mTimeout), "#0f172a"],
+          ["Accuracy (of attempted)", acc + "%", "#0f172a"]
+        ],
+        mMissed, "#2563eb", "math-status", "timesdash-report.png"
+      );
     });
 
     document.getElementById("spell-share-btn").addEventListener("click", function () {
       var acc = sAttempted > 0 ? Math.round((sCorrect / sAttempted) * 100) : 0;
-      makeSnapshot("SpellDash Report", sDiff + " · " + (sLen === "all" ? "Any length" : sLen + " letters"), acc + "%",
+      var metaLabel = sDiff + " · " + (sLen === "all" ? "Any length" : sLen + " letters");
+      makeSnapshot(
+        "MISCHIEF MANAGED",
+        "🪄 SpellDash Report",
+        metaLabel + " · No timer",
+        acc + "%",
         sCorrect + " correct out of " + sAttempted + " attempted",
-        [["Words attempted", String(sAttempted)], ["Correct", String(sCorrect)], ["Wrong", String(sWrong)]],
-        sMissed, "#7c3aed", "spell-status", "spelldash-report.png");
+        [
+          ["Words attempted", String(sAttempted), "#0f172a"],
+          ["Correct", String(sCorrect), "#16a34a"],
+          ["Wrong", String(sWrong), "#dc2626"],
+          ["Difficulty / Length", metaLabel, "#0f172a"]
+        ],
+        sMissed, "#7c3aed", "spell-status", "spelldash-report.png"
+      );
     });
-
 
     // ==================== IN-APP DAILY NUDGE (localStorage) ====================
     var NUDGE_KEY = "braindash_last_played_v1";
@@ -1698,7 +2035,6 @@
     }
     updateHubNudge();
 
-
     // ==================== GOLD COINS & FOX ARCADE ====================
     var COINS_KEY = "braindash_coins_v1";
     var STAR_BEST_KEY = "braindash_star_best_v1";
@@ -1723,140 +2059,136 @@
     function addCoins(delta) { setCoins(getCoins() + delta); }
 
     function refreshArcadeUI() {
-  
-    // ---- Dino Dash (25 coins) ----
-    var dinoRunning = false, dinoFrame = null, dinoScore = 0, dinoSpeed = 5.2;
-    var dinoY = 0, dinoVy = 0, dinoObsX = 440, dinoObsEmoji = "🌵", dinoPassed = false;
+      // ---- Dino Dash (25 coins) ----
+      var dinoRunning = false, dinoFrame = null, dinoScore = 0, dinoSpeed = 5.2;
+      var dinoY = 0, dinoVy = 0, dinoObsX = 440, dinoObsEmoji = "🌵", dinoPassed = false;
 
-    function updateDinoBestBadge(best) {
-      var el = document.getElementById("dino-best-pill");
-      if (el) el.textContent = "Best: " + best;
-    }
-
-    function stopDinoGame() {
-      dinoRunning = false;
-      if (dinoFrame) cancelAnimationFrame(dinoFrame);
-      dinoFrame = null;
-    }
-
-    function triggerDinoJump() {
-      if (!dinoRunning) return;
-      if (dinoY <= 0.5) {
-        dinoVy = 11.5;
+      function updateDinoBestBadge(best) {
+        var el = document.getElementById("dino-best-pill");
+        if (el) el.textContent = "Best: " + best;
       }
-    }
 
-    function startDinoGame() {
-      if (getCoins() < DINO_COST) {
-        document.getElementById("arcade-status").textContent = "Need 25 coins! Play TimesDash or SpellDash to earn more.";
-        return;
+      function stopDinoGame() {
+        dinoRunning = false;
+        if (dinoFrame) cancelAnimationFrame(dinoFrame);
+        dinoFrame = null;
       }
-      addCoins(-DINO_COST);
-      stopDinoGame();
 
-      var best = 0;
-      try { best = Number(localStorage.getItem(DINO_BEST_KEY) || "0") || 0; } catch (e) {}
-      updateDinoBestBadge(best);
-
-      dinoScore = 0;
-      dinoSpeed = 5.4;
-      dinoY = 0;
-      dinoVy = 0;
-      var stage = document.getElementById("dino-stage");
-      var sw = (stage && stage.clientWidth) ? stage.clientWidth : 420;
-      dinoObsX = sw + 20;
-      dinoObsEmoji = Math.random() < 0.5 ? "🌵" : "🪨";
-      dinoPassed = false;
-
-      document.getElementById("dino-score-text").textContent = "Score: 0";
-      document.getElementById("dino-result").classList.add("hidden");
-      document.getElementById("dino-again-btn").classList.add("hidden");
-      var obsEl = document.getElementById("dino-obstacle");
-      obsEl.textContent = dinoObsEmoji;
-      obsEl.style.left = dinoObsX + "px";
-      document.getElementById("dino-player").style.bottom = "31px";
-
-      dinoRunning = true;
-      showScreen("dino-screen");
-
-      function step() {
+      function triggerDinoJump() {
         if (!dinoRunning) return;
-        var playerEl = document.getElementById("dino-player");
-        var obsEl = document.getElementById("dino-obstacle");
-        var swNow = (stage && stage.clientWidth) ? stage.clientWidth : 420;
-
-        // Jump physics
-        if (dinoY > 0 || dinoVy > 0) {
-          dinoY += dinoVy;
-          dinoVy -= 0.65;
-          if (dinoY <= 0) {
-            dinoY = 0;
-            dinoVy = 0;
-          }
+        if (dinoY <= 0.5) {
+          dinoVy = 11.5;
         }
-        playerEl.style.bottom = (31 + dinoY) + "px";
+      }
 
-        // Obstacle movement
-        dinoObsX -= dinoSpeed;
-        if (!dinoPassed && dinoObsX < 26) {
-          dinoPassed = true;
-          dinoScore++;
-          dinoSpeed = Math.min(10.5, dinoSpeed + 0.18);
-          document.getElementById("dino-score-text").textContent = "Score: " + dinoScore;
-        }
-        if (dinoObsX < -42) {
-          dinoObsX = swNow + 20 + Math.random() * 90;
-          dinoObsEmoji = Math.random() < 0.5 ? "🌵" : "🪨";
-          obsEl.textContent = dinoObsEmoji;
-          dinoPassed = false;
-        }
-        obsEl.style.left = dinoObsX + "px";
-
-        // Simple hitbox check
-        var hitX = dinoObsX > 14 && dinoObsX < 56;
-        var hitY = dinoY < 26;
-        if (hitX && hitY) {
-          stopDinoGame();
-          var prevBest = 0;
-          try { prevBest = Number(localStorage.getItem(DINO_BEST_KEY) || "0") || 0; } catch (e) {}
-          var isNew = dinoScore > prevBest;
-          if (isNew) {
-            prevBest = dinoScore;
-            try { localStorage.setItem(DINO_BEST_KEY, String(prevBest)); } catch (e) {}
-          }
-          updateDinoBestBadge(prevBest);
-          var res = document.getElementById("dino-result");
-          res.classList.remove("hidden", "bad");
-          res.classList.add(isNew ? "ok" : "bad");
-          res.textContent = (isNew ? "🏆 New Best! " : "Bonk! ") + "Score: " + dinoScore + " (Best: " + prevBest + ")";
-          document.getElementById("dino-again-btn").classList.remove("hidden");
+      function startDinoGame() {
+        if (getCoins() < DINO_COST) {
+          document.getElementById("arcade-status").textContent = "Need 25 coins! Play TimesDash or SpellDash to earn more.";
           return;
         }
+        addCoins(-DINO_COST);
+        stopDinoGame();
 
+        var best = 0;
+        try { best = Number(localStorage.getItem(DINO_BEST_KEY) || "0") || 0; } catch (e) {}
+        updateDinoBestBadge(best);
+
+        dinoScore = 0;
+        dinoSpeed = 5.4;
+        dinoY = 0;
+        dinoVy = 0;
+        var stage = document.getElementById("dino-stage");
+        var sw = (stage && stage.clientWidth) ? stage.clientWidth : 420;
+        dinoObsX = sw + 20;
+        dinoObsEmoji = Math.random() < 0.5 ? "🌵" : "🪨";
+        dinoPassed = false;
+
+        document.getElementById("dino-score-text").textContent = "Score: 0";
+        document.getElementById("dino-result").classList.add("hidden");
+        document.getElementById("dino-again-btn").classList.add("hidden");
+        var obsEl = document.getElementById("dino-obstacle");
+        obsEl.textContent = dinoObsEmoji;
+        obsEl.style.left = dinoObsX + "px";
+        document.getElementById("dino-player").style.bottom = "31px";
+
+        dinoRunning = true;
+        showScreen("dino-screen");
+
+        function step() {
+          if (!dinoRunning) return;
+          var playerEl = document.getElementById("dino-player");
+          var obsEl = document.getElementById("dino-obstacle");
+          var swNow = (stage && stage.clientWidth) ? stage.clientWidth : 420;
+
+          if (dinoY > 0 || dinoVy > 0) {
+            dinoY += dinoVy;
+            dinoVy -= 0.65;
+            if (dinoY <= 0) {
+              dinoY = 0;
+              dinoVy = 0;
+            }
+          }
+          playerEl.style.bottom = (31 + dinoY) + "px";
+
+          dinoObsX -= dinoSpeed;
+          if (!dinoPassed && dinoObsX < 26) {
+            dinoPassed = true;
+            dinoScore++;
+            dinoSpeed = Math.min(10.5, dinoSpeed + 0.18);
+            document.getElementById("dino-score-text").textContent = "Score: " + dinoScore;
+          }
+          if (dinoObsX < -42) {
+            dinoObsX = swNow + 20 + Math.random() * 90;
+            dinoObsEmoji = Math.random() < 0.5 ? "🌵" : "🪨";
+            obsEl.textContent = dinoObsEmoji;
+            dinoPassed = false;
+          }
+          obsEl.style.left = dinoObsX + "px";
+
+          var hitX = dinoObsX > 14 && dinoObsX < 56;
+          var hitY = dinoY < 26;
+          if (hitX && hitY) {
+            stopDinoGame();
+            var prevBest = 0;
+            try { prevBest = Number(localStorage.getItem(DINO_BEST_KEY) || "0") || 0; } catch (e) {}
+            var isNew = dinoScore > prevBest;
+            if (isNew) {
+              prevBest = dinoScore;
+              try { localStorage.setItem(DINO_BEST_KEY, String(prevBest)); } catch (e) {}
+            }
+            updateDinoBestBadge(prevBest);
+            var res = document.getElementById("dino-result");
+            res.classList.remove("hidden", "bad");
+            res.classList.add(isNew ? "ok" : "bad");
+            res.textContent = (isNew ? "🏆 New Best! " : "Bonk! ") + "Score: " + dinoScore + " (Best: " + prevBest + ")";
+            document.getElementById("dino-again-btn").classList.remove("hidden");
+            return;
+          }
+
+          dinoFrame = requestAnimationFrame(step);
+        }
         dinoFrame = requestAnimationFrame(step);
       }
-      dinoFrame = requestAnimationFrame(step);
-    }
 
-    document.getElementById("play-dino-btn").addEventListener("click", startDinoGame);
-    document.getElementById("dino-again-btn").addEventListener("click", startDinoGame);
-    document.getElementById("dino-stage").addEventListener("pointerdown", function (e) {
-      e.preventDefault();
-      triggerDinoJump();
-    });
-    document.getElementById("dino-to-arcade").addEventListener("click", function () {
-      stopDinoGame();
-      refreshArcadeUI();
-      showScreen("arcade-screen");
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.code === "Space" && !document.getElementById("dino-screen").classList.contains("hidden")) {
+      document.getElementById("play-dino-btn").addEventListener("click", startDinoGame);
+      document.getElementById("dino-again-btn").addEventListener("click", startDinoGame);
+      document.getElementById("dino-stage").addEventListener("pointerdown", function (e) {
         e.preventDefault();
         triggerDinoJump();
-      }
-    });
+      });
+      document.getElementById("dino-to-arcade").addEventListener("click", function () {
+        stopDinoGame();
+        refreshArcadeUI();
+        showScreen("arcade-screen");
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.code === "Space" && !document.getElementById("dino-screen").classList.contains("hidden")) {
+          e.preventDefault();
+          triggerDinoJump();
+        }
+      });
 
-    setCoins(getCoins());
+      setCoins(getCoins());
       var best = 0;
       try { best = Number(localStorage.getItem(STAR_BEST_KEY) || "0") || 0; } catch (e) {}
       var bEl = document.getElementById("arcade-star-best");
