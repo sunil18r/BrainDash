@@ -1,5 +1,5 @@
-🦊 BrainDash
-​BrainDash is a kid-friendly, zero-backend Progressive Web App (PWA) designed to make math and spelling practice fun. Kids earn gold coins by mastering multiplication tables and spelling words, then spend them in the built-in Fox Arcade on quick, tap-friendly mini-games.
+🦊 BrainGeek
+​BrainGeek is a kid-friendly, zero-backend Progressive Web App (PWA) designed to make math and spelling practice fun. Kids earn gold coins by mastering multiplication tables and spelling words, then spend them in the built-in Fox Arcade on quick, tap-friendly mini-games.
 ​
 Created and maintained by sunilkramesh.
 
@@ -30,7 +30,7 @@ Created and maintained by sunilkramesh.
 ​One-tap Share snapshot image at the end of any quiz to save or text a PNG summary card.
 
 ​🔒 Privacy
-​BrainDash runs completely in the browser with no backend server, no accounts, and no ads. All quiz history, seen words, coin balances, and high scores are stored locally on the device using localStorage.
+​BrainGeek runs completely in the browser with no backend server, no accounts, and no ads. All quiz history, seen words, coin balances, and high scores are stored locally on the device using localStorage.
 ​
 📂 Project Structure
 ​index.html — Complete single-file app (UI, styles, math/spelling engines, Fox Arcade, and update banner).
