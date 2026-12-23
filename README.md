@@ -1,6 +1,7 @@
 🦊 BrainDash
 ​BrainDash is a kid-friendly, zero-backend Progressive Web App (PWA) designed to make math and spelling practice fun. Kids earn gold coins by mastering multiplication tables and spelling words, then spend them in the built-in Fox Arcade on quick, tap-friendly mini-games.
-​Created and maintained by sunilkramesh.
+​
+Created and maintained by sunilkramesh.
 
 ​✨ Features
 ​TimesDash (Math Practice)
@@ -39,4 +40,4 @@
 ​fox-hero.png — Hub screen mascot artwork.
 
 ​👨‍💻 Author
-​sunilkramesh — GitHub
+sunilkramesh — GitHub
