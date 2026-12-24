@@ -742,7 +742,7 @@
           <span class="hub-arrow">›</span>
         </button>
       </div>
-      <div class="app-version" id="app-version" aria-label="App version">v23</div>
+      <div class="app-version" id="app-version" aria-label="App version">v24</div>
     </section>
 
     <!-- MATHGEEK PARENT HUB SCREEN -->
@@ -1183,16 +1183,92 @@
       "spell-start-screen", "spell-quiz-screen", "spell-results-screen", "spell-history-screen",
       "arcade-screen", "chest-screen", "stars-screen", "dino-screen"
     ];
-    function showScreen(id) {
+    var currentScreen = "hub-screen";
+    var navStack = ["hub-screen"];
+
+    function cleanupLeavingScreen(leavingId) {
+      if (leavingId === "math-quiz-screen" && typeof mTimer !== "undefined" && mTimer) {
+        clearInterval(mTimer);
+        mTimer = null;
+      }
+      if (leavingId === "spell-quiz-screen") {
+        try {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+      if (leavingId === "dino-screen" && typeof stopDinoGame === "function") {
+        stopDinoGame();
+      }
+      if (leavingId === "stars-screen" && typeof stopStarsGame === "function") {
+        stopStarsGame();
+      }
+    }
+
+    function renderScreen(id) {
+      if (currentScreen !== id) {
+        cleanupLeavingScreen(currentScreen);
+      }
       for (var i = 0; i < allSections.length; i++) {
         document.getElementById(allSections[i]).classList.add("hidden");
       }
       document.getElementById(id).classList.remove("hidden");
+      currentScreen = id;
+      window.scrollTo(0, 0);
       if (id === "hub-screen") {
         if (typeof applyPendingUpdate === "function" && applyPendingUpdate()) return;
         if (typeof updateHubNudge === "function") updateHubNudge();
         if (typeof setCoins === "function") setCoins(getCoins());
+      } else if (id === "arcade-screen") {
+        if (typeof refreshArcadeUI === "function") refreshArcadeUI();
       }
+    }
+
+    try {
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({ screen: "hub-screen", depth: 0 }, "");
+      }
+    } catch (e) {}
+
+    window.addEventListener("popstate", function (e) {
+      var st = e.state;
+      var target = (st && st.screen && allSections.indexOf(st.screen) !== -1) ? st.screen : "hub-screen";
+      var depth = (st && typeof st.depth === "number" && st.depth >= 0) ? st.depth : 0;
+      if (depth < navStack.length) {
+        navStack = navStack.slice(0, depth + 1);
+        navStack[depth] = target;
+      } else {
+        navStack = [target];
+      }
+      if (target !== currentScreen) {
+        renderScreen(target);
+      }
+    });
+
+    function showScreen(id, opts) {
+      var replace = !!(opts && opts.replace);
+      if (id === currentScreen) {
+        renderScreen(id);
+        return;
+      }
+      if (window.history && window.history.pushState) {
+        if (replace) {
+          navStack[navStack.length - 1] = id;
+          try { window.history.replaceState({ screen: id, depth: navStack.length - 1 }, ""); } catch (e) {}
+          renderScreen(id);
+          return;
+        }
+        var existingIdx = navStack.lastIndexOf(id);
+        if (existingIdx !== -1 && existingIdx < navStack.length - 1) {
+          var delta = existingIdx - (navStack.length - 1);
+          navStack = navStack.slice(0, existingIdx + 1);
+          renderScreen(id);
+          try { window.history.go(delta); } catch (e) {}
+          return;
+        }
+        navStack.push(id);
+        try { window.history.pushState({ screen: id, depth: navStack.length - 1 }, ""); } catch (e) {}
+      }
+      renderScreen(id);
     }
 
     function formatReportTimestamp(d) {
@@ -1279,7 +1355,7 @@
       mMissed = []; mMissedKeys = []; mIdx = 0; mCorrect = 0; mWrong = 0; mTimeout = 0; mLocked = false;
       document.getElementById("math-animal-runner").textContent = mEmoji;
       document.getElementById("math-status").textContent = "";
-      showScreen("math-quiz-screen");
+      showScreen("math-quiz-screen", { replace: currentScreen === "math-results-screen" });
       mRenderQ();
     }
 
@@ -1387,7 +1463,7 @@
         markPlayedToday("math");
         if (!early) addCoins(25);
       }
-      showScreen("math-results-screen");
+      showScreen("math-results-screen", { replace: true });
     }
 
     function mRenderHistory(from) {
@@ -1474,7 +1550,7 @@
     function pStart() {
       pAttempted = 0; pCorrect = 0; pWrong = 0; pCoinsEarned = 0; pMissed = []; pLocked = false;
       document.getElementById("prob-tag").textContent = pDiff + " · " + pPts + (pPts === 1 ? " pt/Q" : " pts/Q");
-      showScreen("prob-quiz-screen");
+      showScreen("prob-quiz-screen", { replace: currentScreen === "prob-results-screen" });
       pRenderQ();
     }
 
@@ -1547,7 +1623,7 @@
         }
       } else mb.classList.add("hidden");
       if (pAttempted > 0) markPlayedToday("math");
-      showScreen("prob-results-screen");
+      showScreen("prob-results-screen", { replace: true });
     }
 
     document.getElementById("prob-start-btn").addEventListener("click", pStart);
@@ -1798,7 +1874,7 @@
       sPool = sBuildPool();
       sAttempted = 0; sCorrect = 0; sWrong = 0; sMissed = []; sMissedKeys = []; sSessionSeen = [];
       document.getElementById("spell-status").textContent = "";
-      showScreen("spell-quiz-screen");
+      showScreen("spell-quiz-screen", { replace: currentScreen === "spell-results-screen" });
       sNextWord();
     }
 
@@ -1876,7 +1952,7 @@
         saveJSON(SPELL_KEY, run, sMissedKeys);
         markPlayedToday("spell");
       }
-      showScreen("spell-results-screen");
+      showScreen("spell-results-screen", { replace: true });
     }
 
     function sRenderHistory(from) {
@@ -2073,136 +2149,135 @@
     }
     function addCoins(delta) { setCoins(getCoins() + delta); }
 
-    function refreshArcadeUI() {
-      // ---- Dino Dash (25 coins) ----
-      var dinoRunning = false, dinoFrame = null, dinoScore = 0, dinoSpeed = 5.2;
-      var dinoY = 0, dinoVy = 0, dinoObsX = 440, dinoObsEmoji = "🌵", dinoPassed = false;
+    // ---- Dino Dash (25 coins) ----
+    var dinoRunning = false, dinoFrame = null, dinoScore = 0, dinoSpeed = 5.2;
+    var dinoY = 0, dinoVy = 0, dinoObsX = 440, dinoObsEmoji = "🌵", dinoPassed = false;
 
-      function updateDinoBestBadge(best) {
-        var el = document.getElementById("dino-best-pill");
-        if (el) el.textContent = "Best: " + best;
+    function updateDinoBestBadge(best) {
+      var el = document.getElementById("dino-best-pill");
+      if (el) el.textContent = "Best: " + best;
+    }
+
+    function stopDinoGame() {
+      dinoRunning = false;
+      if (dinoFrame) cancelAnimationFrame(dinoFrame);
+      dinoFrame = null;
+    }
+
+    function triggerDinoJump() {
+      if (!dinoRunning) return;
+      if (dinoY <= 0.5) {
+        dinoVy = 11.5;
       }
+    }
 
-      function stopDinoGame() {
-        dinoRunning = false;
-        if (dinoFrame) cancelAnimationFrame(dinoFrame);
-        dinoFrame = null;
+    function startDinoGame() {
+      if (getCoins() < DINO_COST) {
+        document.getElementById("arcade-status").textContent = "Need 25 coins! Play MathGeek or SpellWiz to earn more.";
+        return;
       }
+      addCoins(-DINO_COST);
+      stopDinoGame();
 
-      function triggerDinoJump() {
+      var best = 0;
+      try { best = Number(localStorage.getItem(DINO_BEST_KEY) || "0") || 0; } catch (e) {}
+      updateDinoBestBadge(best);
+
+      dinoScore = 0;
+      dinoSpeed = 5.4;
+      dinoY = 0;
+      dinoVy = 0;
+      var stage = document.getElementById("dino-stage");
+      var sw = (stage && stage.clientWidth) ? stage.clientWidth : 420;
+      dinoObsX = sw + 20;
+      dinoObsEmoji = Math.random() < 0.5 ? "🌵" : "🪨";
+      dinoPassed = false;
+
+      document.getElementById("dino-score-text").textContent = "Score: 0";
+      document.getElementById("dino-result").classList.add("hidden");
+      document.getElementById("dino-again-btn").classList.add("hidden");
+      var obsEl = document.getElementById("dino-obstacle");
+      obsEl.textContent = dinoObsEmoji;
+      obsEl.style.left = dinoObsX + "px";
+      document.getElementById("dino-player").style.bottom = "31px";
+
+      dinoRunning = true;
+      showScreen("dino-screen");
+
+      function step() {
         if (!dinoRunning) return;
-        if (dinoY <= 0.5) {
-          dinoVy = 11.5;
-        }
-      }
+        var playerEl = document.getElementById("dino-player");
+        var obsEl = document.getElementById("dino-obstacle");
+        var swNow = (stage && stage.clientWidth) ? stage.clientWidth : 420;
 
-      function startDinoGame() {
-        if (getCoins() < DINO_COST) {
-          document.getElementById("arcade-status").textContent = "Need 25 coins! Play MathGeek or SpellWiz to earn more.";
+        if (dinoY > 0 || dinoVy > 0) {
+          dinoY += dinoVy;
+          dinoVy -= 0.65;
+          if (dinoY <= 0) {
+            dinoY = 0;
+            dinoVy = 0;
+          }
+        }
+        playerEl.style.bottom = (31 + dinoY) + "px";
+
+        dinoObsX -= dinoSpeed;
+        if (!dinoPassed && dinoObsX < 26) {
+          dinoPassed = true;
+          dinoScore++;
+          dinoSpeed = Math.min(10.5, dinoSpeed + 0.18);
+          document.getElementById("dino-score-text").textContent = "Score: " + dinoScore;
+        }
+        if (dinoObsX < -42) {
+          dinoObsX = swNow + 20 + Math.random() * 90;
+          dinoObsEmoji = Math.random() < 0.5 ? "🌵" : "🪨";
+          obsEl.textContent = dinoObsEmoji;
+          dinoPassed = false;
+        }
+        obsEl.style.left = dinoObsX + "px";
+
+        var hitX = dinoObsX > 14 && dinoObsX < 56;
+        var hitY = dinoY < 26;
+        if (hitX && hitY) {
+          stopDinoGame();
+          var prevBest = 0;
+          try { prevBest = Number(localStorage.getItem(DINO_BEST_KEY) || "0") || 0; } catch (e) {}
+          var isNew = dinoScore > prevBest;
+          if (isNew) {
+            prevBest = dinoScore;
+            try { localStorage.setItem(DINO_BEST_KEY, String(prevBest)); } catch (e) {}
+          }
+          updateDinoBestBadge(prevBest);
+          var res = document.getElementById("dino-result");
+          res.classList.remove("hidden", "bad");
+          res.classList.add(isNew ? "ok" : "bad");
+          res.textContent = (isNew ? "🏆 New Best! " : "Bonk! ") + "Score: " + dinoScore + " (Best: " + prevBest + ")";
+          document.getElementById("dino-again-btn").classList.remove("hidden");
           return;
         }
-        addCoins(-DINO_COST);
-        stopDinoGame();
 
-        var best = 0;
-        try { best = Number(localStorage.getItem(DINO_BEST_KEY) || "0") || 0; } catch (e) {}
-        updateDinoBestBadge(best);
-
-        dinoScore = 0;
-        dinoSpeed = 5.4;
-        dinoY = 0;
-        dinoVy = 0;
-        var stage = document.getElementById("dino-stage");
-        var sw = (stage && stage.clientWidth) ? stage.clientWidth : 420;
-        dinoObsX = sw + 20;
-        dinoObsEmoji = Math.random() < 0.5 ? "🌵" : "🪨";
-        dinoPassed = false;
-
-        document.getElementById("dino-score-text").textContent = "Score: 0";
-        document.getElementById("dino-result").classList.add("hidden");
-        document.getElementById("dino-again-btn").classList.add("hidden");
-        var obsEl = document.getElementById("dino-obstacle");
-        obsEl.textContent = dinoObsEmoji;
-        obsEl.style.left = dinoObsX + "px";
-        document.getElementById("dino-player").style.bottom = "31px";
-
-        dinoRunning = true;
-        showScreen("dino-screen");
-
-        function step() {
-          if (!dinoRunning) return;
-          var playerEl = document.getElementById("dino-player");
-          var obsEl = document.getElementById("dino-obstacle");
-          var swNow = (stage && stage.clientWidth) ? stage.clientWidth : 420;
-
-          if (dinoY > 0 || dinoVy > 0) {
-            dinoY += dinoVy;
-            dinoVy -= 0.65;
-            if (dinoY <= 0) {
-              dinoY = 0;
-              dinoVy = 0;
-            }
-          }
-          playerEl.style.bottom = (31 + dinoY) + "px";
-
-          dinoObsX -= dinoSpeed;
-          if (!dinoPassed && dinoObsX < 26) {
-            dinoPassed = true;
-            dinoScore++;
-            dinoSpeed = Math.min(10.5, dinoSpeed + 0.18);
-            document.getElementById("dino-score-text").textContent = "Score: " + dinoScore;
-          }
-          if (dinoObsX < -42) {
-            dinoObsX = swNow + 20 + Math.random() * 90;
-            dinoObsEmoji = Math.random() < 0.5 ? "🌵" : "🪨";
-            obsEl.textContent = dinoObsEmoji;
-            dinoPassed = false;
-          }
-          obsEl.style.left = dinoObsX + "px";
-
-          var hitX = dinoObsX > 14 && dinoObsX < 56;
-          var hitY = dinoY < 26;
-          if (hitX && hitY) {
-            stopDinoGame();
-            var prevBest = 0;
-            try { prevBest = Number(localStorage.getItem(DINO_BEST_KEY) || "0") || 0; } catch (e) {}
-            var isNew = dinoScore > prevBest;
-            if (isNew) {
-              prevBest = dinoScore;
-              try { localStorage.setItem(DINO_BEST_KEY, String(prevBest)); } catch (e) {}
-            }
-            updateDinoBestBadge(prevBest);
-            var res = document.getElementById("dino-result");
-            res.classList.remove("hidden", "bad");
-            res.classList.add(isNew ? "ok" : "bad");
-            res.textContent = (isNew ? "🏆 New Best! " : "Bonk! ") + "Score: " + dinoScore + " (Best: " + prevBest + ")";
-            document.getElementById("dino-again-btn").classList.remove("hidden");
-            return;
-          }
-
-          dinoFrame = requestAnimationFrame(step);
-        }
         dinoFrame = requestAnimationFrame(step);
       }
+      dinoFrame = requestAnimationFrame(step);
+    }
 
-      document.getElementById("play-dino-btn").addEventListener("click", startDinoGame);
-      document.getElementById("dino-again-btn").addEventListener("click", startDinoGame);
-      document.getElementById("dino-stage").addEventListener("pointerdown", function (e) {
+    document.getElementById("play-dino-btn").addEventListener("click", startDinoGame);
+    document.getElementById("dino-again-btn").addEventListener("click", startDinoGame);
+    document.getElementById("dino-stage").addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      triggerDinoJump();
+    });
+    document.getElementById("dino-to-arcade").addEventListener("click", function () {
+      stopDinoGame();
+      showScreen("arcade-screen");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.code === "Space" && !document.getElementById("dino-screen").classList.contains("hidden")) {
         e.preventDefault();
         triggerDinoJump();
-      });
-      document.getElementById("dino-to-arcade").addEventListener("click", function () {
-        stopDinoGame();
-        refreshArcadeUI();
-        showScreen("arcade-screen");
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.code === "Space" && !document.getElementById("dino-screen").classList.contains("hidden")) {
-          e.preventDefault();
-          triggerDinoJump();
-        }
-      });
+      }
+    });
 
+    function refreshArcadeUI() {
       setCoins(getCoins());
       var best = 0;
       try { best = Number(localStorage.getItem(STAR_BEST_KEY) || "0") || 0; } catch (e) {}

@@ -1,4 +1,4 @@
-const CACHE_NAME = "braindash-v23";
+const CACHE_NAME = "braindash-v24";
 const ASSETS = [
   "./",
   "./index.html",
