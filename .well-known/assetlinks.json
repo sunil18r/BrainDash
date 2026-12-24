@@ -1,8 +1,17 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.sunil18r.braingeek",
-        "sha256_cert_fingerprints": ["DC:30:5B:C4:E3:EB:D6:0A:91:9A:9B:C8:EC:57:DB:12:20:DD:EC:CB:7F:13:DB:D6:19:2D:60:85:5A:1E:47:4D"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.sunil18r.braingeek",
+      "sha256_cert_fingerprints": [
+        "01:4D:80:52:45:51:9D:F5:30:B6:FA:BF:C7:7F:B1:55:34:7B:AA:CD:83:5B:A1:F0:7E:3C:70:0D:2B:93:D7:87",
+        "71:EB:EA:56:0B:98:6D:CE:64:31:C5:86:0F:38:5C:07:34:F9:EA:64:30:71:66:A1:DF:A9:21:78:6C:54:1E:84",
+        "35:19:0A:0E:9D:16:4F:6F:AF:8E:BA:E7:9B:47:91:5A:E6:DC:9D:BC:D5:17:C4:13:4E:34:74:8E:85:7A:71:8E",
+        "DC:30:5B:C4:E3:EB:D6:0A:91:9A:9B:C8:EC:57:DB:12:20:DD:EC:CB:7F:13:DB:D6:19:2D:60:85:5A:1E:47:4D"
+      ]
+    }
+  }
+]
