@@ -742,7 +742,7 @@
           <span class="hub-arrow">›</span>
         </button>
       </div>
-      <div class="app-version" id="app-version" aria-label="App version">v24</div>
+      <div class="app-version" id="app-version" aria-label="App version">v25</div>
     </section>
 
     <!-- MATHGEEK PARENT HUB SCREEN -->
@@ -846,6 +846,7 @@
           <li><span>Wrong (answered)</span><strong id="m-wrong" style="color:#dc2626;">0</strong></li>
           <li><span>Unanswered (time ran out)</span><strong id="m-timeout">0</strong></li>
           <li><span>Accuracy (of attempted)</span><strong id="m-accuracy">0%</strong></li>
+          <li><span>Time spent</span><strong id="m-duration">0s</strong></li>
         </ul>
         <div id="math-missed-box" class="missed-box hidden">
           <div class="missed-title">Questions to practice:</div>
@@ -948,6 +949,7 @@
           <li><span>Correct</span><strong id="p-correct" style="color:#16a34a;">0</strong></li>
           <li><span>Wrong</span><strong id="p-wrong" style="color:#dc2626;">0</strong></li>
           <li><span>Coins earned</span><strong id="p-coins" style="color:#d97706;">+0 🪙</strong></li>
+          <li><span>Time spent</span><strong id="p-duration">0s</strong></li>
         </ul>
         <div id="prob-missed-box" class="missed-box hidden">
           <div class="missed-title">Questions to practice:</div>
@@ -955,9 +957,11 @@
         </div>
       </div>
       <div class="result-actions">
+        <button type="button" id="prob-share-btn" class="btn btn-share">Share snapshot image</button>
         <button type="button" id="prob-again-btn" class="btn btn-primary">Try again</button>
         <button type="button" id="prob-res-math-hub-btn" class="btn btn-secondary">Back to MathGeek</button>
       </div>
+      <div id="prob-status" class="status-note"></div>
     </section>
 
     <!-- SPELLING START SCREEN -->
@@ -1037,6 +1041,8 @@
           <li><span>Words attempted</span><strong id="s-attempted">0</strong></li>
           <li><span>Correct</span><strong id="s-correct" style="color:#16a34a;">0</strong></li>
           <li><span>Wrong</span><strong id="s-wrong" style="color:#dc2626;">0</strong></li>
+          <li><span>Words skipped</span><strong id="s-skipped" style="color:#d97706;">0</strong></li>
+          <li><span>Time spent</span><strong id="s-duration">0s</strong></li>
           <li><span>Difficulty / Length</span><strong id="s-meta">Beginner · Any</strong></li>
         </ul>
         <div id="spell-missed-box" class="missed-box hidden">
@@ -1275,6 +1281,27 @@
       return d.toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric" }) +
         " " + d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
     }
+    function formatDuration(ms) {
+      var totalSec = Math.max(1, Math.round((ms || 0) / 1000));
+      var mins = Math.floor(totalSec / 60);
+      var secs = totalSec % 60;
+      if (mins <= 0) return secs + "s";
+      return mins + "m " + (secs < 10 ? "0" : "") + secs + "s";
+    }
+    function computeSnapStamp(payload) {
+      var h = 2166136261;
+      for (var i = 0; i < payload.length; i++) {
+        h ^= payload.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      var u = h >>> 0;
+      var code = "";
+      for (var k = 0; k < 4; k++) {
+        code += chars[(u >>> (k * 5)) & 31];
+      }
+      return { code: code, hash: u };
+    }
 
     document.getElementById("go-math-btn").addEventListener("click", function () { showScreen("math-hub-screen"); });
     document.getElementById("math-hub-to-hub").addEventListener("click", function () { showScreen("hub-screen"); });
@@ -1295,6 +1322,7 @@
     var mTotal = mTables.length * 11;
     var mQuestions = [], mMissed = [], mMissedKeys = [];
     var mIdx = 0, mCorrect = 0, mWrong = 0, mTimeout = 0, mTimer = null, mStart = 0, mLocked = false, mEndedEarly = false;
+    var mStartTime = 0, mFinishedTs = "", mDurationText = "0s";
     var mHistReturn = "math-start-screen";
 
     function mUpdateSetup() {
@@ -1353,6 +1381,7 @@
         var tmp = mQuestions[k]; mQuestions[k] = mQuestions[j]; mQuestions[j] = tmp;
       }
       mMissed = []; mMissedKeys = []; mIdx = 0; mCorrect = 0; mWrong = 0; mTimeout = 0; mLocked = false;
+      mStartTime = Date.now(); mFinishedTs = ""; mDurationText = "0s";
       document.getElementById("math-animal-runner").textContent = mEmoji;
       document.getElementById("math-status").textContent = "";
       showScreen("math-quiz-screen", { replace: currentScreen === "math-results-screen" });
@@ -1434,6 +1463,8 @@
       var ov = Math.round((mCorrect / mQuestions.length) * 100);
       var now = new Date();
       var ts = formatReportTimestamp(now);
+      mFinishedTs = ts;
+      mDurationText = formatDuration(mStartTime ? (now.getTime() - mStartTime) : 0);
       document.getElementById("math-res-badge").textContent = early ? "QUIZ ENDED EARLY" : "QUIZ COMPLETE";
       document.getElementById("math-res-date").textContent = ts;
       document.getElementById("math-res-title").textContent = mEmoji + " Times Sprint Report";
@@ -1446,6 +1477,7 @@
       document.getElementById("m-wrong").textContent = mWrong;
       document.getElementById("m-timeout").textContent = mTimeout;
       document.getElementById("m-accuracy").textContent = acc + "%";
+      document.getElementById("m-duration").textContent = mDurationText;
       var mb = document.getElementById("math-missed-box"), ml = document.getElementById("math-missed-list");
       if (mMissed.length > 0) {
         mb.classList.remove("hidden"); ml.innerHTML = "";
@@ -1499,6 +1531,7 @@
     // ==================== MATH PROBLEMS (+ − × ÷) ====================
     var pOp = "all", pDiff = "Easy", pPts = 1;
     var pAttempted = 0, pCorrect = 0, pWrong = 0, pCoinsEarned = 0, pMissed = [], pCurrent = null, pLocked = false;
+    var pStartTime = 0, pFinishedTs = "", pDurationText = "0s";
 
     var popBtns = document.querySelectorAll("#prob-op-options .pill-btn, #prob-op-options-2 .pill-btn");
     for (var i = 0; i < popBtns.length; i++) {
@@ -1549,6 +1582,8 @@
 
     function pStart() {
       pAttempted = 0; pCorrect = 0; pWrong = 0; pCoinsEarned = 0; pMissed = []; pLocked = false;
+      pStartTime = Date.now(); pFinishedTs = ""; pDurationText = "0s";
+      document.getElementById("prob-status").textContent = "";
       document.getElementById("prob-tag").textContent = pDiff + " · " + pPts + (pPts === 1 ? " pt/Q" : " pts/Q");
       showScreen("prob-quiz-screen", { replace: currentScreen === "prob-results-screen" });
       pRenderQ();
@@ -1604,7 +1639,10 @@
 
     function pFinish() {
       var acc = pAttempted > 0 ? Math.round((pCorrect / pAttempted) * 100) : 0;
-      var ts = formatReportTimestamp(new Date());
+      var now = new Date();
+      var ts = formatReportTimestamp(now);
+      pFinishedTs = ts;
+      pDurationText = formatDuration(pStartTime ? (now.getTime() - pStartTime) : 0);
       var opLabel = (pOp === "all") ? "All operations" : pOp;
       document.getElementById("prob-res-date").textContent = ts;
       document.getElementById("prob-res-subtitle").textContent =
@@ -1615,6 +1653,7 @@
       document.getElementById("p-correct").textContent = pCorrect;
       document.getElementById("p-wrong").textContent = pWrong;
       document.getElementById("p-coins").textContent = "+" + pCoinsEarned + " 🪙";
+      document.getElementById("p-duration").textContent = pDurationText;
       var mb = document.getElementById("prob-missed-box"), ml = document.getElementById("prob-missed-list");
       if (pMissed.length > 0) {
         mb.classList.remove("hidden"); ml.innerHTML = "";
@@ -1758,7 +1797,8 @@
     ];
 
     var sLen = "all", sDiff = "Beginner";
-    var sPool = [], sCurrent = null, sAttempted = 0, sCorrect = 0, sWrong = 0, sMissed = [], sMissedKeys = [], sChecked = false, sSessionSeen = [];
+    var sPool = [], sCurrent = null, sAttempted = 0, sCorrect = 0, sWrong = 0, sSkipped = 0, sMissed = [], sMissedKeys = [], sChecked = false, sSessionSeen = [];
+    var sStartTime = 0, sFinishedTs = "", sDurationText = "0s";
     var sHistReturn = "spell-start-screen";
 
     var slBtns = document.querySelectorAll("#spell-len-options .pill-btn");
@@ -1872,7 +1912,8 @@
 
     function sStart() {
       sPool = sBuildPool();
-      sAttempted = 0; sCorrect = 0; sWrong = 0; sMissed = []; sMissedKeys = []; sSessionSeen = [];
+      sAttempted = 0; sCorrect = 0; sWrong = 0; sSkipped = 0; sMissed = []; sMissedKeys = []; sSessionSeen = [];
+      sStartTime = Date.now(); sFinishedTs = ""; sDurationText = "0s";
       document.getElementById("spell-status").textContent = "";
       showScreen("spell-quiz-screen", { replace: currentScreen === "spell-results-screen" });
       sNextWord();
@@ -1927,6 +1968,8 @@
       var acc = sAttempted > 0 ? Math.round((sCorrect / sAttempted) * 100) : 0;
       var now = new Date();
       var ts = formatReportTimestamp(now);
+      sFinishedTs = ts;
+      sDurationText = formatDuration(sStartTime ? (now.getTime() - sStartTime) : 0);
       var metaLabel = sDiff + " · " + (sLen === "all" ? "Any" : sLen + " letters");
       document.getElementById("spell-res-date").textContent = ts;
       document.getElementById("spell-res-subtitle").textContent = metaLabel + " · No timer";
@@ -1935,6 +1978,8 @@
       document.getElementById("s-attempted").textContent = sAttempted;
       document.getElementById("s-correct").textContent = sCorrect;
       document.getElementById("s-wrong").textContent = sWrong;
+      document.getElementById("s-skipped").textContent = sSkipped;
+      document.getElementById("s-duration").textContent = sDurationText;
       document.getElementById("s-meta").textContent = metaLabel;
       var mb = document.getElementById("spell-missed-box"), ml = document.getElementById("spell-missed-list");
       if (sMissed.length > 0) {
@@ -1978,7 +2023,10 @@
     document.getElementById("spell-speak-btn").addEventListener("click", function () { if (sCurrent) speakWord(sCurrent.w); });
     document.getElementById("spell-check-btn").addEventListener("click", sCheck);
     document.getElementById("spell-next-btn").addEventListener("click", sNextWord);
-    document.getElementById("spell-skip-btn").addEventListener("click", sNextWord);
+    document.getElementById("spell-skip-btn").addEventListener("click", function () {
+      if (!sChecked && sCurrent) sSkipped++;
+      sNextWord();
+    });
     document.getElementById("spell-end-btn").addEventListener("click", sFinish);
     document.getElementById("spell-again-btn").addEventListener("click", sStart);
     document.getElementById("spell-input").addEventListener("keydown", function (e) {
@@ -1991,47 +2039,112 @@
       if (confirm("Clear Spelling history on this device?")) { localStorage.removeItem(SPELL_KEY); localStorage.removeItem(SEEN_KEY); sRenderHistory(sHistReturn); }
     });
 
-    function makeSnapshot(badgeText, title, subtitle, pct, cap, rows, missed, color, statusId, filename) {
-      var w = 720, h = 540 + (missed.length ? 48 + Math.min(missed.length, 10) * 28 : 0);
+    function makeSnapshot(badgeText, title, subtitle, pct, cap, rows, missed, color, statusId, filename, finishedTs, durationText) {
+      var ts = finishedTs || formatReportTimestamp(new Date());
+      var dur = durationText || "0s";
+      var pctNum = Math.max(0, Math.min(100, parseInt(String(pct), 10) || 0));
+      var stampPayload = [title, ts, pct, cap, dur].concat(rows.map(function (r) { return r[0] + "=" + r[1]; })).join("|");
+      var stamp = computeSnapStamp(stampPayload);
+
+      var w = 720;
+      var rowsHeight = rows.length * 38;
+      var missedHeight = missed.length ? (48 + Math.min(missed.length, 10) * 26) : 0;
+      var h = 365 + rowsHeight + missedHeight + 68;
       var c = document.createElement("canvas"); c.width = w; c.height = h;
       var ctx = c.getContext("2d");
-      ctx.fillStyle = "#f8fafc"; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(24, 24, w - 48, h - 48);
-      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2; ctx.strokeRect(24, 24, w - 48, h - 48);
 
-      // Top badge & timestamp
+      // Outer background & card frame
+      ctx.fillStyle = "#f1f5f9"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(24, 24, w - 48, h - 48);
+
+      // Subtle tamper-evident 1px diagonal micro-grid + repeating watermark clipped inside card
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(24, 24, w - 48, h - 48);
+      ctx.clip();
+
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate(-24 * Math.PI / 180);
+      var diag = Math.ceil(Math.sqrt(w * w + h * h));
+
+      // Crisp 1px diagonal hairlines (AI/photo-editors noticeably blur or misalign these)
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      ctx.lineWidth = 1;
+      for (var gx = -diag; gx <= diag; gx += 28) {
+        ctx.beginPath(); ctx.moveTo(gx, -diag); ctx.lineTo(gx, diag); ctx.stroke();
+      }
+
+      // Repeating crisp micro-text watermark encoding score, timestamp, duration & session stamp
+      var wmText = "BRAINGEEK · " + ts + " · " + pct + " · " + dur + " · #" + stamp.code + "   ";
+      ctx.fillStyle = "rgba(100, 116, 139, 0.11)";
+      ctx.font = "bold 11px monospace";
+      var wmStepX = Math.max(360, Math.ceil(ctx.measureText(wmText).width) + 20);
+      for (var wy = -diag; wy <= diag; wy += 52) {
+        var xOff = ((Math.abs(Math.round(wy / 52)) % 2) === 0) ? 0 : Math.round(wmStepX / 2);
+        for (var wx = -diag - xOff; wx <= diag; wx += wmStepX) {
+          ctx.fillText(wmText, wx, wy);
+        }
+      }
+      ctx.restore();
+
+      // Card border
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2; ctx.strokeRect(24, 24, w - 48, h - 48);
+
+      // Top badge & frozen completion timestamp
       ctx.fillStyle = (color === "#7c3aed") ? "#ede9fe" : "#eef2ff";
-      ctx.fillRect(52, 50, 170, 30);
+      ctx.fillRect(52, 50, 174, 30);
       ctx.fillStyle = color; ctx.font = "bold 14px sans-serif"; ctx.fillText(badgeText, 64, 70);
-      ctx.fillStyle = "#64748b"; ctx.font = "15px sans-serif"; ctx.textAlign = "right";
-      ctx.fillText(formatReportTimestamp(new Date()), w - 52, 70);
+      ctx.fillStyle = "#475569"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "right";
+      ctx.fillText(ts, w - 52, 70);
       ctx.textAlign = "left";
 
       // Title & subtitle
       ctx.fillStyle = "#0f172a"; ctx.font = "bold 30px sans-serif"; ctx.fillText(title, 52, 122);
-      ctx.fillStyle = "#64748b"; ctx.font = "17px sans-serif"; ctx.fillText(subtitle, 52, 152);
+      ctx.fillStyle = "#64748b"; ctx.font = "16px sans-serif"; ctx.fillText(subtitle, 52, 150);
 
-      // Score box
-      ctx.fillStyle = "#f8fafc"; ctx.fillRect(52, 174, w - 104, 114);
-      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1.5; ctx.strokeRect(52, 174, w - 104, 114);
-      ctx.fillStyle = color; ctx.font = "bold 54px sans-serif"; ctx.textAlign = "center"; ctx.fillText(pct, w / 2, 234);
-      ctx.fillStyle = "#475569"; ctx.font = "17px sans-serif"; ctx.fillText(cap, w / 2, 266);
+      // Translucent score box (keeps diagonal watermark visible right behind the score!)
+      ctx.fillStyle = "rgba(248, 250, 252, 0.72)"; ctx.fillRect(52, 172, w - 104, 132);
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.5; ctx.strokeRect(52, 172, w - 104, 132);
+      ctx.fillStyle = color; ctx.font = "bold 54px sans-serif"; ctx.textAlign = "center"; ctx.fillText(pct, w / 2, 232);
+      ctx.fillStyle = "#475569"; ctx.font = "16px sans-serif"; ctx.fillText(cap, w / 2, 260);
+
+      // Visual score bar (must match pct visually!)
+      var barX = 112, barY = 278, barW = w - 224, barH = 10;
+      ctx.fillStyle = "#e2e8f0"; ctx.fillRect(barX, barY, barW, barH);
+      ctx.fillStyle = color; ctx.fillRect(barX, barY, Math.round(barW * (pctNum / 100)), barH);
       ctx.textAlign = "left";
 
       // Stats rows
-      var y = 328;
+      var y = 342;
       rows.forEach(function (r) {
-        ctx.fillStyle = "#334155"; ctx.font = "19px sans-serif"; ctx.fillText(r[0], 56, y);
-        ctx.fillStyle = r[2] || "#0f172a"; ctx.font = "bold 19px sans-serif"; ctx.textAlign = "right"; ctx.fillText(r[1], w - 56, y);
+        ctx.fillStyle = "#334155"; ctx.font = "18px sans-serif"; ctx.fillText(r[0], 56, y);
+        ctx.fillStyle = r[2] || "#0f172a"; ctx.font = "bold 18px sans-serif"; ctx.textAlign = "right"; ctx.fillText(r[1], w - 56, y);
         ctx.textAlign = "left";
-        ctx.strokeStyle = "#e2e8f0"; ctx.beginPath(); ctx.moveTo(52, y + 12); ctx.lineTo(w - 52, y + 12); ctx.stroke();
+        ctx.strokeStyle = "rgba(226, 232, 240, 0.9)"; ctx.beginPath(); ctx.moveTo(52, y + 12); ctx.lineTo(w - 52, y + 12); ctx.stroke();
         y += 38;
       });
       if (missed.length) {
-        y += 14; ctx.fillStyle = "#0f172a"; ctx.font = "bold 18px sans-serif"; ctx.fillText("Questions to practice:", 56, y); y += 26;
-        ctx.fillStyle = "#dc2626"; ctx.font = "16px sans-serif";
+        y += 12; ctx.fillStyle = "#0f172a"; ctx.font = "bold 17px sans-serif"; ctx.fillText("Questions to practice:", 56, y); y += 26;
+        ctx.fillStyle = "#dc2626"; ctx.font = "15px sans-serif";
         missed.slice(0, 10).forEach(function (m) { ctx.fillText("• " + m, 64, y); y += 26; });
       }
+
+      // Bottom security footer + pixel-crisp 16-bar micro-seal derived from session stamp
+      var fy = h - 50;
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(52, fy - 18); ctx.lineTo(w - 52, fy - 18); ctx.stroke();
+      ctx.fillStyle = "#64748b"; ctx.font = "bold 12px monospace";
+      ctx.fillText("BRAINGEEK v25 · SNAP #" + stamp.code + " · " + dur + " · " + pct, 52, fy + 2);
+
+      var sealPalette = ["#2563eb", "#7c3aed", "#0ea5e9", "#f59e0b"];
+      var sealX = w - 52 - (16 * 5);
+      for (var bi = 0; bi < 16; bi++) {
+        var bits = (stamp.hash >>> ((bi * 2) % 30)) & 3;
+        var bh = 8 + (bits * 3);
+        ctx.fillStyle = sealPalette[bits];
+        ctx.fillRect(sealX + bi * 5, fy + 5 - bh, 3, bh);
+      }
+
       c.toBlob(function (blob) {
         if (!blob) return;
         var f = new File([blob], filename, { type: "image/png" });
@@ -2058,9 +2171,30 @@
           ["Correct", String(mCorrect), "#16a34a"],
           ["Wrong (answered)", String(mWrong), "#dc2626"],
           ["Unanswered (time ran out)", String(mTimeout), "#0f172a"],
-          ["Accuracy (of attempted)", acc + "%", "#0f172a"]
+          ["Accuracy (of attempted)", acc + "%", "#0f172a"],
+          ["Time spent", mDurationText, "#0f172a"]
         ],
-        mMissed, "#2563eb", "math-status", "times-sprint-report.png"
+        mMissed, "#2563eb", "math-status", "times-sprint-report.png", mFinishedTs, mDurationText
+      );
+    });
+
+    document.getElementById("prob-share-btn").addEventListener("click", function () {
+      var acc = pAttempted > 0 ? Math.round((pCorrect / pAttempted) * 100) : 0;
+      var opLabel = (pOp === "all") ? "All operations" : pOp;
+      makeSnapshot(
+        "QUIZ COMPLETE",
+        "🦉 Math Mix Report",
+        pDiff + " · " + opLabel + " · " + pPts + (pPts === 1 ? " pt/Q" : " pts/Q"),
+        acc + "%",
+        pCorrect + " correct out of " + pAttempted + " attempted",
+        [
+          ["Questions attempted", String(pAttempted), "#0f172a"],
+          ["Correct", String(pCorrect), "#16a34a"],
+          ["Wrong", String(pWrong), "#dc2626"],
+          ["Coins earned", "+" + pCoinsEarned + " 🪙", "#d97706"],
+          ["Time spent", pDurationText, "#0f172a"]
+        ],
+        pMissed, "#2563eb", "prob-status", "math-mix-report.png", pFinishedTs, pDurationText
       );
     });
 
@@ -2077,9 +2211,11 @@
           ["Words attempted", String(sAttempted), "#0f172a"],
           ["Correct", String(sCorrect), "#16a34a"],
           ["Wrong", String(sWrong), "#dc2626"],
+          ["Words skipped", String(sSkipped), "#d97706"],
+          ["Time spent", sDurationText, "#0f172a"],
           ["Difficulty / Length", metaLabel, "#0f172a"]
         ],
-        sMissed, "#7c3aed", "spell-status", "spellwiz-report.png"
+        sMissed, "#7c3aed", "spell-status", "spellwiz-report.png", sFinishedTs, sDurationText
       );
     });
 
